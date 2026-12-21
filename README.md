@@ -1,6 +1,8 @@
 # ChemMathIA
 
-Práctica adaptativa de QUIMICA BASICA. Aplicación web de un solo fichero.
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25501569.svg)](https://doi.org/10.5281/zenodo.25501569)
+
+Práctica adaptativa de Química Básica .. Aplicación web de un solo fichero.
 
 **Usar la app:** https://ninaalmonte.github.io/chemmathia/
 
@@ -40,11 +42,11 @@ Nina Querubys Almonte Figuereo (Universidad Autónoma de Santo Domingo).
 
 A partir de las deficiencias matemáticas que presentan los estudiantes para avanzar en la asignatura de Química Básica 014
 
-ORCID: Nina Querubys Almonte Figuereo [0000-0003-3620-4243](https://orcid.org/0000-0003-3620-4243)
+ORCID: Nina Querubys Almonte Figuereo [0009-0000-7542-5300](https://orcid.org/0009-0000-7542-5300)
 
 ## Cómo citar
 
-Almonte Figuereo, N. Q. (2026). *ChemMathIA* (v1.0.0) [Software]. (DOI en trámite)
+Almonte Figuereo, N. Q. (2026). *ChemMathIA* (v1.0.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.25501569
 
 ## Licencia
 
