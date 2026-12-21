@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0F2237">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; media-src blob: data:; connect-src https://api.openai.com https://generativelanguage.googleapis.com https://api.anthropic.com; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Nina Querubys Almonte Figuereo">
+<meta name="description" content="Práctica adaptativa de QUIMICA BASICA. Un diagnóstico inicial y una ruta de práctica que se adapta a ti, resultado de aprendizaje a resultado de aprendizaje. Siempre ves por qué te toca cada pregunta. Funciona sin clave y sin conexión.">
+<meta name="generator" content="ForjaIA 2.1.0 (forja-app-builder · kit 2026-12-16 · sha256 0743ecfe0345)">
+<title>ChemMathIA · Práctica adaptativa de QUIMICA BASICA</title><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --tinta:#0F2237; --acero:#2E4B6B; --acero-claro:#7C93AC; --gris:#5D7691;
+  --papel:#F3F6FA; --blanco:#FFFFFF; --linea:#D8E0E9; --linea-2:#E8EEF4;
+  --brasa:#E4572E; --brasa-osc:#C9441F; --brasa-suave:#FDEBE4;
+  --forjado:#0E7C6B; --forjado-suave:#E0F3EE; --aviso:#8A3617;
+  --c-ctx:#1F6FB2; --c-comp:#6B4FD8; --c-rda:#0E8C7A; --c-tema:#C98200; --c-eval:#E4572E; --c-final:#2E4B6B;
+  --sombra:0 1px 0 rgba(15,34,55,.05), 0 14px 34px -22px rgba(15,34,55,.45);
+  --sombra-alta:0 2px 0 rgba(15,34,55,.04), 0 22px 50px -24px rgba(15,34,55,.55);
+  --r:14px;
+  --display:"Bricolage Grotesque",Georgia,serif;
+  --texto:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--papel);color:var(--tinta);font-family:var(--texto);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+a{color:var(--acero)}
+:focus-visible{outline:3px solid var(--brasa);outline-offset:2px;border-radius:6px}
+.hidden{display:none!important}
+svg.i{width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+code{font-family:var(--mono);font-size:.85em;background:var(--linea-2);padding:1px 5px;border-radius:5px}
+
+/* Barra superior */
+.topbar{position:sticky;top:0;z-index:40;background:var(--tinta);color:#EAF1F7;box-shadow:0 6px 24px -14px rgba(0,0,0,.6)}
+.tb-in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px}
+.logo{background:none;border:0;color:#fff;font-family:var(--display);font-weight:800;font-size:24px;letter-spacing:-.03em;cursor:pointer;padding:2px 4px;display:flex;align-items:center;gap:8px}
+.logo em{font-style:normal;color:var(--brasa)}
+.logo .anv{width:30px;height:30px;border-radius:9px;background:var(--brasa);display:grid;place-items:center;color:#fff}
+.stepper{flex:1;display:flex;align-items:center;justify-content:center;min-width:0}
+.sdot{display:flex;align-items:center;gap:7px;background:none;border:0;color:#8FA7BE;font:600 13px var(--texto);padding:6px;cursor:pointer;border-radius:10px;white-space:nowrap}
+.sdot:disabled{cursor:not-allowed;opacity:.45}
+.sdot .n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:2px solid #3E5C7D;font-size:12px;color:#A9C0D4;transition:all .2s}
+.sdot .n svg{width:14px;height:14px}
+.sdot[data-state="done"] .n{background:var(--forjado);border-color:var(--forjado);color:#fff}
+.sdot[data-state="now"]{color:#fff}
+.sdot[data-state="now"] .n{background:var(--brasa);border-color:var(--brasa);color:#fff;box-shadow:0 0 0 4px rgba(228,87,46,.25)}
+.sdot:not(:disabled):hover{background:rgba(255,255,255,.06)}
+.sline{flex:0 1 26px;height:2px;background:#2F4A68;min-width:6px}
+.sline.on{background:var(--forjado)}
+.tb-tools{display:flex;gap:6px}
+.tb-btn{background:transparent;border:1px solid #3E5C7D;color:#C9D8E6;border-radius:9px;padding:6px 10px;font:600 13px var(--texto);cursor:pointer;display:flex;align-items:center;gap:6px}
+.tb-btn:hover{border-color:var(--brasa);color:#fff}
+.progress{height:4px;background:#1E3550}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brasa),#F59E0B);transition:width .4s}
+@media(max-width:960px){.sdot .lbl{display:none}.sdot[data-state="now"] .lbl{display:inline}}
+@media(max-width:720px){
+  .tb-in{flex-wrap:wrap;gap:8px}
+  .stepper{order:3;flex-basis:100%;justify-content:space-between}
+  .sdot[data-state="now"] .lbl{display:none}
+  .tb-btn .lbl{display:none}
+}
+
+/* Pantallas */
+main{max-width:1180px;margin:0 auto;padding:26px 16px 40px}
+.screen{display:none}
+.screen.on{display:block}
+@media(prefers-reduced-motion:no-preference){.screen.on{animation:rise .35s cubic-bezier(.2,.7,.3,1) both}@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}}
+.sh{display:flex;gap:18px;align-items:flex-start;margin:4px 0 22px}
+.sh-ico{width:64px;height:64px;border-radius:18px;background:var(--c,var(--brasa));color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 12px 24px -14px var(--c,var(--brasa))}
+.sh-ico svg{width:32px;height:32px}
+.sh-step{font:600 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--acero-claro);margin:4px 0}
+.sh h2{font-family:var(--display);font-weight:800;font-size:clamp(26px,3.6vw,38px);letter-spacing:-.025em;line-height:1.05;margin:0 0 6px}
+.sh-lede{margin:0;color:var(--gris);font-size:16.5px;max-width:70ch}
+@media(max-width:600px){.sh-ico{width:48px;height:48px;border-radius:14px}.sh-ico svg{width:24px;height:24px}}
+
+.card{background:var(--blanco);border:1px solid var(--linea);border-radius:var(--r);box-shadow:var(--sombra);padding:20px;margin-bottom:18px}
+.card h3{font-family:var(--display);font-weight:700;font-size:19px;letter-spacing:-.01em;margin:0 0 4px;display:flex;align-items:center;gap:9px}
+.card h3 .num{width:26px;height:26px;border-radius:8px;background:var(--tinta);color:#fff;font:700 13px var(--mono);display:grid;place-items:center}
+.card .sub{margin:0 0 14px;color:var(--gris);font-size:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cols{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;align-items:start}
+.sticky{position:sticky;top:96px}
+@media(max-width:900px){.cols{grid-template-columns:1fr}.sticky{position:static}}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+
+label,.lab{display:block;font-size:13.5px;font-weight:600;margin:0 0 6px;color:var(--acero)}
+label small,.lab small{font-weight:500;color:var(--acero-claro)}
+input[type=text],input[type=password],input[type=number],textarea,select{width:100%;padding:11px 13px;border:1.5px solid var(--linea);border-radius:10px;font-family:var(--texto);font-size:15px;color:var(--tinta);background:#fff;transition:border-color .15s,box-shadow .15s}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--acero-claro);box-shadow:0 0 0 4px rgba(124,147,172,.18)}
+input.bad{border-color:var(--brasa);box-shadow:0 0 0 4px rgba(228,87,46,.15)}
+textarea{resize:vertical;min-height:96px;line-height:1.5}
+input::placeholder,textarea::placeholder{color:#9DB0C2}
+.field{margin-bottom:16px}
+.help{font-size:12.8px;color:var(--gris);margin:6px 0 0}
+.help b{color:var(--acero)}
+
+button{font-family:var(--texto);cursor:pointer}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:11px;font-weight:600;font-size:15px;border:1.5px solid transparent;padding:11px 18px;transition:transform .08s,background .15s,border-color .15s;text-decoration:none;line-height:1.2}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--brasa);color:#fff;box-shadow:0 8px 18px -10px var(--brasa)}
+.btn-primary:hover{background:var(--brasa-osc)}
+.btn-big{font-size:17px;padding:14px 24px;border-radius:13px}
+.btn-dark{background:var(--tinta);color:#fff}
+.btn-dark:hover{background:#1c3656}
+.btn-ghost{background:#fff;border-color:var(--linea);color:var(--acero)}
+.btn-ghost:hover{border-color:var(--acero-claro);background:#F7FAFC}
+.btn-ok{background:var(--forjado);color:#fff}
+.btn-ok:hover{background:#0b6457}
+.btn-word{background:#2B579A;color:#fff}
+.btn-word:hover{background:#1e3f7a}
+.btn-sm{padding:7px 12px;font-size:13.5px;border-radius:9px}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:#fff;border:1.5px solid var(--linea);border-radius:999px;padding:7px 13px;font-size:13.5px;color:var(--acero);cursor:pointer;display:inline-flex;align-items:center;gap:6px;line-height:1.25;text-align:left}
+.chip:hover{border-color:var(--brasa);color:var(--brasa)}
+.chip[aria-pressed="true"]{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.chip.mini-ex{font-size:12.5px;padding:4px 10px;border-style:dashed}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1.5px solid var(--linea);background:#fff;border-radius:9px;padding:7px 11px;font-size:13.5px;font-weight:600;color:var(--acero)}
+.seg button:hover{border-color:var(--acero-claro)}
+.seg button[aria-pressed="true"]{background:var(--tinta);border-color:var(--tinta);color:#fff}
+
+.meto{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.meto button{text-align:left;background:#fff;border:1.5px solid var(--linea);border-radius:12px;padding:10px 12px;color:var(--tinta)}
+.meto button b{display:block;font-size:14px}
+.meto button span{display:block;font-size:12.3px;color:var(--gris);line-height:1.35;margin-top:2px}
+.meto button:hover{border-color:var(--acero-claro)}
+.meto button[aria-pressed="true"]{border-color:var(--tinta);box-shadow:0 0 0 2px var(--tinta);background:var(--papel)}
+
+.tip{display:flex;gap:12px;background:#FFF8E6;border:1px solid #F3DDA0;border-radius:12px;padding:13px 15px;font-size:14px;color:#6B4E00;margin-bottom:18px}
+.tip svg{width:22px;height:22px;color:#C98200;flex:none;margin-top:1px}
+.tip strong{color:#523B00}
+.aviso{background:var(--brasa-suave);border:1px solid #F3C7B5;border-radius:12px;padding:13px 15px;font-size:14px;color:var(--aviso);margin-bottom:16px}
+.okbox{background:var(--forjado-suave);border:1px solid #A9DCCF;border-radius:12px;padding:13px 15px;font-size:14px;color:#0B5A4E;margin-bottom:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+
+/* Inicio */
+.hero{background:var(--tinta);color:#EAF1F7;border-radius:22px;padding:40px 36px;position:relative;overflow:hidden;margin-bottom:26px;box-shadow:var(--sombra-alta)}
+.hero::before{content:"";position:absolute;right:-80px;top:-80px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(228,87,46,.55),transparent 65%)}
+.hero::after{content:"";position:absolute;left:30%;bottom:-140px;width:420px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(14,140,122,.35),transparent 65%)}
+.hero>*{position:relative;z-index:1}
+@media(max-width:600px){.hero{padding:28px 20px;border-radius:18px}}
+.eyebrow{font:600 11.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#8FA7BE;margin:0 0 14px}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(34px,5.4vw,58px);line-height:.98;letter-spacing:-.035em;margin:0 0 16px;max-width:17ch}
+.hero h1 em{font-style:normal;color:var(--brasa)}
+.hero p.lede{max-width:62ch;font-size:18px;color:#C3D3E2;margin:0 0 24px}
+.hero .actions .btn-ghost{background:transparent;color:#fff;border-color:#4A6787}
+.hero .actions .btn-ghost:hover{border-color:#fff}
+.draft{margin-top:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:14.5px}
+.sec-title{font-family:var(--display);font-weight:800;font-size:24px;letter-spacing:-.02em;margin:34px 0 6px}
+.sec-sub{color:var(--gris);margin:0 0 16px}
+.journey{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.jstop{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:16px;position:relative}
+.jstop .ji{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;background:var(--c);margin-bottom:10px}
+.jstop .ji svg{width:20px;height:20px}
+.jstop b{display:block;font-size:15px;margin-bottom:2px}
+.jstop span{display:block;font-size:13px;color:var(--gris);line-height:1.45}
+.jstop .jn{position:absolute;top:12px;right:14px;font:700 12px var(--mono);color:var(--acero-claro)}
+@media(max-width:900px){.journey{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.journey{grid-template-columns:1fr}}
+
+.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.part{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--linea);border-radius:12px;padding:12px 14px}
+.part .pi{width:34px;height:34px;border-radius:10px;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);display:grid;place-items:center;flex:none}
+.part b{display:block;font-size:14.5px}
+.part span{display:block;font-size:12.8px;color:var(--gris);line-height:1.4}
+
+.examples{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.excard{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--sombra);position:relative;overflow:hidden;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.excard:hover{transform:translateY(-3px);box-shadow:var(--sombra-alta)}
+.excard::before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:var(--c)}
+.excard .emo{font-size:32px;line-height:1}
+.excard .area{font:700 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--acero-claro)}
+.excard b{font-family:var(--display);font-size:18px;letter-spacing:-.01em;line-height:1.15}
+.excard p{margin:0;font-size:13.5px;color:var(--gris);flex:1}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff);border-radius:999px;padding:3px 9px;align-self:flex-start}
+
+/* Clave */
+.keyrow{display:flex;gap:8px}
+.keyrow input{flex:1;font-family:var(--mono);font-size:14px}
+.eye{width:46px;flex:none;border:1.5px solid var(--linea);background:#fff;border-radius:10px;color:var(--acero);display:grid;place-items:center}
+.light{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:var(--papel);margin-top:14px;font-size:14.5px;font-weight:600}
+.light .bulbo{width:14px;height:14px;border-radius:50%;background:#B8C5D3;box-shadow:0 0 0 4px rgba(184,197,211,.3);flex:none}
+.light[data-s="ok"] .bulbo{background:#16A34A;box-shadow:0 0 0 4px rgba(22,163,74,.22)}
+.light[data-s="err"] .bulbo{background:var(--brasa);box-shadow:0 0 0 4px rgba(228,87,46,.22)}
+.light[data-s="wait"] .bulbo{background:#F59E0B;box-shadow:0 0 0 4px rgba(245,158,11,.25)}
+.olsteps{list-style:none;padding:0;margin:0;counter-reset:o;display:flex;flex-direction:column;gap:12px}
+.olsteps li{counter-increment:o;display:flex;gap:12px;font-size:14.5px;align-items:flex-start}
+.olsteps li::before{content:counter(o);width:28px;height:28px;border-radius:50%;background:var(--brasa-suave);color:var(--brasa);font:700 13px var(--mono);display:grid;place-items:center;flex:none}
+
+/* Acordeones */
+.acc{background:#fff;border:1px solid var(--linea);border-radius:var(--r);margin-bottom:12px;box-shadow:var(--sombra);overflow:hidden}
+.acc>summary{list-style:none;cursor:pointer;padding:15px 18px;display:flex;align-items:center;gap:12px}
+.acc>summary::-webkit-details-marker{display:none}
+.acc>summary .ai{width:36px;height:36px;border-radius:10px;background:var(--papel);color:var(--acero);display:grid;place-items:center;flex:none}
+.acc[open]>summary .ai{background:var(--tinta);color:#fff}
+.acc>summary b{font-family:var(--display);font-size:17px;display:block}
+.acc>summary small{display:block;color:var(--gris);font-size:13px}
+.acc>summary .chev{margin-left:auto;transition:transform .2s;color:var(--acero-claro)}
+.acc[open]>summary .chev{transform:rotate(180deg)}
+.acc .inner{padding:4px 18px 18px;border-top:1px solid var(--linea-2)}
+.acc .inner>*:first-child{margin-top:14px}
+.prompt-ta{font-family:var(--mono);font-size:12.3px;min-height:130px;background:#FBFDFE}
+
+/* Resumen lateral */
+.sum h3{margin-bottom:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.stat{background:var(--papel);border-radius:12px;padding:10px 12px}
+.stat b{display:block;font:800 24px var(--display);letter-spacing:-.02em;line-height:1.1}
+.stat span{font-size:12.3px;color:var(--gris)}
+.checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.checks li{display:flex;gap:9px;align-items:center;color:var(--gris)}
+.checks li .ck{width:20px;height:20px;border-radius:50%;border:2px solid var(--linea);display:grid;place-items:center;flex:none}
+.checks li.on{color:var(--tinta)}
+.checks li.on .ck{background:var(--forjado);border-color:var(--forjado);color:#fff}
+.checks li .ck svg{width:12px;height:12px}
+.docname{margin-top:14px;padding:11px 13px;border-radius:11px;background:var(--tinta);color:#C3D3E2;font-size:13.5px}
+.docname b{color:#fff}
+
+/* Generación */
+.agents{display:flex;flex-direction:column;gap:10px}
+.agent{background:#fff;border:1px solid var(--linea);border-radius:var(--r);box-shadow:var(--sombra);overflow:hidden;transition:border-color .2s}
+.agent-h{display:flex;align-items:center;gap:14px;padding:14px 16px;cursor:pointer}
+.agent .ai{width:42px;height:42px;border-radius:12px;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);display:grid;place-items:center;flex:none;transition:all .2s}
+.agent .ai svg{width:20px;height:20px}
+.agent-t{flex:1;min-width:0}
+.agent-t b{display:block;font-family:var(--display);font-size:16.5px}
+.agent-t span{display:block;font-size:13px;color:var(--gris)}
+.pill{font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 10px;background:var(--linea-2);color:var(--gris);white-space:nowrap}
+.agent[data-s="run"]{border-color:#F59E0B}
+.agent[data-s="run"] .ai{background:var(--c);color:#fff;animation:pulse 1s infinite alternate}
+.agent[data-s="run"] .pill{background:#FFF1D6;color:#8A5A00}
+.agent[data-s="ok"] .ai{background:var(--c);color:#fff}
+.agent[data-s="ok"] .pill{background:var(--forjado-suave);color:var(--forjado)}
+.agent[data-s="err"]{border-color:var(--brasa)}
+.agent[data-s="err"] .pill{background:var(--brasa-suave);color:var(--brasa)}
+.agent-b{display:none;padding:4px 18px 16px 72px;font-size:14px;border-top:1px solid var(--linea-2);background:#FBFDFE}
+.agent.open .agent-b{display:block}
+@media(max-width:600px){.agent-b{padding-left:18px}}
+@keyframes pulse{from{transform:scale(1);box-shadow:0 0 0 0 rgba(228,87,46,.5)}to{transform:scale(1.06);box-shadow:0 0 0 10px rgba(228,87,46,0)}}
+.forging{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:14px;background:var(--tinta);color:#fff;margin-bottom:16px}
+.forging .spark{width:44px;height:44px;border-radius:12px;background:var(--brasa);display:grid;place-items:center;flex:none;animation:pulse 1s infinite alternate}
+.forging.done .spark{background:var(--forjado);animation:none}
+.forging.err .spark{animation:none}
+.forging b{font-family:var(--display);font-size:18px;display:block}
+.forging span{font-size:14px;color:#C3D3E2}
+.mini-list{margin:10px 0 0;padding:0;list-style:none}
+.mini-list li{padding:5px 0;border-bottom:1px solid var(--linea-2)}
+.mini-list li:last-child{border-bottom:0}
+.code{display:inline-block;font:700 11px var(--mono);border-radius:5px;padding:1px 6px;margin-right:6px;background:var(--linea-2);color:var(--acero)}
+
+/* Guía */
+.res-head{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.res-head h2{font-family:var(--display);font-weight:800;font-size:clamp(24px,3vw,32px);letter-spacing:-.02em;margin:0;flex:1;min-width:240px;line-height:1.1}
+.doc{background:#fff;border:1px solid var(--linea);border-radius:18px;box-shadow:var(--sombra-alta);padding:40px 44px;max-width:900px;margin:0 auto}
+@media(max-width:700px){.doc{padding:22px 16px}}
+.doc-h{border-bottom:3px solid var(--tinta);padding-bottom:18px;margin-bottom:26px}
+.doc-kind{font:600 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--brasa);margin:0 0 6px}
+.doc-h h1{font-family:var(--display);font-weight:800;font-size:clamp(26px,3.4vw,36px);letter-spacing:-.025em;line-height:1.05;margin:0 0 12px}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.meta span{font-size:12.8px;font-weight:600;background:var(--papel);color:var(--acero);border-radius:999px;padding:4px 11px}
+.dsec{margin-bottom:28px}
+.dsec h2{font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:-.01em;margin:0 0 10px;display:flex;align-items:center;gap:10px}
+.dsec h2 .num{width:28px;height:28px;border-radius:8px;background:var(--tinta);color:#fff;font:700 13px var(--mono);display:grid;place-items:center;flex:none}
+.dsec p{margin:0 0 10px;max-width:75ch}
+.sublab{font-size:13px;font-weight:700;color:var(--acero-claro);margin:14px 0 6px}
+.row{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--linea-2);font-size:14.5px;align-items:flex-start}
+.row:last-child{border-bottom:0}
+.row .code{margin-top:2px;flex:none}
+.code.cg{background:#E6F0FA;color:var(--c-ctx)}
+.code.ce{background:#EEEAFB;color:var(--c-comp)}
+.code.bl{background:var(--forjado-suave);color:var(--forjado)}
+.code.tm{background:var(--tinta);color:#fff}
+.row .hrs{margin-left:auto;font-size:12.5px;color:var(--gris);white-space:nowrap}
+.blk{font-weight:700;margin:16px 0 4px;display:flex;gap:8px;align-items:baseline}
+.blk small{font-weight:500;color:var(--gris)}
+.tbl-wrap{overflow-x:auto}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th{background:var(--tinta);color:#fff;text-align:left;padding:9px 11px;font-size:12.5px;font-weight:700}
+table.t td{padding:9px 11px;border-bottom:1px solid var(--linea-2);vertical-align:top}
+table.t tr:nth-child(even) td{background:#FAFCFE}
+.peso{font-weight:800;color:var(--brasa);white-space:nowrap}
+.note{margin-top:12px;padding:11px 14px;background:var(--papel);border-left:4px solid var(--forjado);border-radius:8px;font-size:14px}
+.demo-flag{background:#FFF8E6;border:1px solid #F3DDA0;color:#6B4E00;border-radius:12px;padding:11px 15px;font-size:14px;margin:0 auto 16px;max-width:900px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.demo-flag svg{color:#C98200}
+
+/* Navegación inferior */
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:35;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--linea)}
+.bn-in{max-width:1180px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.bn-hint{flex:1;text-align:center;font-size:14px;color:var(--gris)}
+.bn-hint b{color:var(--tinta)}
+@media(max-width:600px){.bn-hint{display:none}.bn-in{justify-content:space-between}}
+
+/* Modal */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(15,34,55,.55);display:none;align-items:flex-start;justify-content:center;padding:6vh 16px;overflow:auto}
+.modal.on{display:flex}
+.modal-box{background:#fff;border-radius:18px;max-width:760px;width:100%;box-shadow:var(--sombra-alta);overflow:hidden}
+.modal-head{display:flex;align-items:center;gap:12px;padding:16px 20px;background:var(--tinta);color:#fff}
+.modal-head h2{font-family:var(--display);font-size:22px;margin:0;flex:1}
+.modal-head button{background:transparent;border:1px solid #4A6787;color:#fff;border-radius:9px;padding:6px 10px}
+.modal-body{padding:18px 20px 22px}
+.glos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:600px){.glos{grid-template-columns:1fr}}
+.glos div{background:var(--papel);border-radius:12px;padding:12px 14px}
+.glos b{display:block;font-family:var(--display);font-size:16px;margin-bottom:2px}
+.glos span{font-size:13.8px;color:var(--acero)}
+.hist{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--linea);border-radius:12px;margin-bottom:8px}
+.hist-t{flex:1;min-width:0;cursor:pointer}
+.hist-t b{display:block;font-size:15px}
+.hist-t span{font-size:12.8px;color:var(--gris)}
+.hist:hover{border-color:var(--acero-claro)}
+.iconbtn{width:34px;height:34px;border-radius:9px;border:1.5px solid var(--linea);background:#fff;color:var(--acero);display:grid;place-items:center;padding:0}
+.iconbtn:hover{border-color:var(--brasa);color:var(--brasa)}
+.empty{text-align:center;color:var(--gris);padding:30px 10px}
+
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:var(--tinta);color:#fff;padding:11px 18px;border-radius:12px;font-size:14.5px;font-weight:600;opacity:0;pointer-events:none;transition:all .25s;z-index:70;max-width:90vw;text-align:center;box-shadow:var(--sombra-alta)}
+.toast.on{opacity:1;transform:translateX(-50%)}
+footer{max-width:1180px;margin:0 auto;padding:0 16px 30px;font-size:13px;color:#6E8299}
+footer hr{border:0;border-top:1px solid var(--linea);margin:0 0 14px}
+
+@media print{
+  body{background:#fff;padding:0}
+  .topbar,.bottomnav,.res-head,.demo-flag,.okbox,footer,.toast,.modal{display:none!important}
+  main{padding:0;max-width:none}
+  .screen{display:none!important}
+  
+  .doc{box-shadow:none;border:0;padding:0;max-width:none}
+  .dsec{break-inside:avoid-page}
+  table.t th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+/* ══ v2 ══ */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:640px){.grid3{grid-template-columns:1fr}}
+.feats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:960px){.feats{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.feats{grid-template-columns:1fr}}
+.feat{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:16px;border-top:4px solid var(--c)}
+.feat .pi{width:38px;height:38px;border-radius:11px;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);display:grid;place-items:center;margin-bottom:10px}
+.feat b{display:block;font-family:var(--display);font-size:17px;margin-bottom:3px}
+.feat span{display:block;font-size:13.5px;color:var(--gris);line-height:1.45}
+.importbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--tinta);color:#EAF1F7;border-radius:var(--r);padding:14px 16px;margin-bottom:18px}
+.importbar .pi{width:40px;height:40px;border-radius:11px;background:var(--brasa);display:grid;place-items:center;flex:none}
+.importbar b{display:block;font-size:15px}
+.importbar span{display:block;font-size:13.3px;color:#A9C0D4}
+.importbar .btn-dark{background:#fff;color:var(--tinta)}
+.importbar .btn-dark:hover{background:#EAF1F7}
+.inacc{border-top:1px solid var(--linea-2);margin-top:4px;padding-top:12px}
+.inacc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--acero)}
+.inacc>summary::-webkit-details-marker{display:none}
+.inacc>summary .chev{margin-left:auto;transition:transform .2s;color:var(--acero-claro)}
+.inacc[open]>summary .chev{transform:rotate(180deg)}
+.rec{display:inline-block;font:700 11px var(--texto);background:var(--forjado-suave);color:var(--forjado);border-radius:999px;padding:2px 8px;vertical-align:2px;margin-left:4px}
+.checkgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:560px){.checkgrid{grid-template-columns:1fr}}
+.checkgrid label{display:flex;gap:9px;align-items:center;margin:0;padding:9px 11px;border-radius:10px;background:var(--papel);font-weight:500;color:var(--tinta);cursor:pointer;font-size:14px}
+.checkgrid input{width:18px;height:18px;accent-color:var(--forjado);margin:0}
+.checkgrid label:has(input:checked){background:var(--forjado-suave)}
+.drop{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;border:2px dashed var(--linea);border-radius:14px;padding:24px;cursor:pointer;color:var(--acero);margin:0;font-weight:500}
+.drop svg{width:30px;height:30px;color:var(--brasa)}
+.drop b{font-size:15px;color:var(--tinta)}
+.drop span{font-size:13px;color:var(--gris)}
+.drop.over,.drop:hover{border-color:var(--brasa);background:var(--brasa-suave)}
+
+
+
+/* selector de idioma (65-i18n) */
+.tb-lang{display:flex;align-items:center}.tb-sel{background:transparent;border:1px solid #3E5C7D;color:#C9D8E6;border-radius:9px;padding:6px 8px;font:600 13px var(--texto);cursor:pointer;max-width:120px}.tb-sel:hover{border-color:var(--brasa);color:#fff}.tb-sel:focus-visible{outline:2px solid var(--brasa);outline-offset:2px}.tb-sel option{color:#0F2237;background:#fff}
+/* ══ Estilos propios de la app (se añaden a forja-base.css). Prefijo fa- para no chocar con clases de Forja ══ */
+.logo .anv{background:linear-gradient(135deg,var(--brasa),#C98200)}
+.hero{padding:44px 38px 30px}.hero h1{max-width:20ch}.fa-inicio{margin:14px 0 0;font-size:14px;color:#C3D3E2}.fa-inicio:empty{display:none}.fa-inicio b{color:#fff}
+/* autores con ORCID */
+.fa-autores{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14)}.fa-autores-cap{font:600 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#8FA7BE;width:100%;margin-bottom:-4px}
+.fa-autor{display:flex;gap:11px;align-items:center}.fa-autor b{display:block;color:#fff;font:700 16px var(--display)}.fa-autor small{display:block;color:#9DB6CD;font-size:12.5px;max-width:34ch}.fa-av{width:44px;height:44px;border-radius:14px;background:var(--c);color:#fff;display:grid;place-items:center;font:800 15px var(--display);flex:none;box-shadow:0 10px 20px -12px var(--c)}.fa-x{font:300 26px var(--display);color:#5D7C9B}
+.fa-orcid{display:block;margin-top:2px;font:600 11.5px var(--mono);letter-spacing:.02em;color:#7FD6C4!important;text-decoration:none}.fa-orcid:hover{text-decoration:underline}.fa-idea{width:100%;margin:2px 0 0;font-size:13px;color:#9DB6CD;max-width:72ch}
+/* zonas «dónde va cada cosa» */
+.zonas{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:760px){.zonas{grid-template-columns:1fr}}.zona{border-radius:16px;padding:14px 16px;border:2px solid}.zona.l{border-color:#9FD9C4;background:var(--forjado-suave)}.zona.n{border-color:#E9C46A;background:#FFF8E6}.zona h4{margin:0 0 6px;font-family:var(--display);font-size:18px}.zona ul{margin:0;padding-left:18px;font-size:14px;line-height:1.7}
+.sec-title+.zonas,.sec-title+.journey{margin-top:14px}
+/* formularios y utilidades */
+.field input[type=text],.field input[type=number],.field select,.field textarea{width:100%;padding:10px 12px;border:1.5px solid var(--linea);border-radius:10px;font:15px var(--texto);background:#fff;color:var(--tinta)}.field textarea{line-height:1.55;resize:vertical}.field label{display:block;font:700 13px var(--texto);color:var(--acero);margin-bottom:5px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--brasa);box-shadow:0 0 0 3px rgba(228,87,46,.18)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:760px){.grid3,.grid2{grid-template-columns:1fr}}
+.card .actions{margin-top:12px}.card h3{margin-top:0}.fa-chk{display:flex;gap:8px;align-items:center;font:500 14.5px var(--texto);cursor:pointer}
+.fa-chip{display:inline-block;font:700 11.5px var(--texto);border-radius:999px;padding:3px 10px;background:var(--linea-2);color:var(--acero)}.fa-chip.ok{background:var(--forjado-suave);color:#0B5A4E}.fa-chip.aviso{background:#FFF1D6;color:#7A4B00}.fa-chip.error{background:var(--brasa-suave);color:var(--aviso)}
+.fa-pre{white-space:pre-wrap;font:12.5px/1.5 var(--mono);background:#0B1C2E;color:#D6E4F0;border-radius:12px;padding:12px;max-height:300px;overflow:auto}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--linea);border-top-color:var(--brasa);border-radius:50%;animation:fa-s .8s linear infinite;vertical-align:-2px}@keyframes fa-s{to{transform:rotate(360deg)}}
+.fa-foot{max-width:1180px;margin:10px auto 0;padding:0 16px 110px}.fa-foot hr{border:0;border-top:1px solid var(--linea);margin:0 0 16px}.fa-foot p{margin:0;font-size:12.8px;color:#6E8299;max-width:76ch;line-height:1.55}
+.glos div{display:block;margin-bottom:12px}.glos b{display:block}
+table{border-collapse:collapse;width:100%;font-size:13.8px}th{background:var(--papel);color:var(--acero);font:700 11px var(--mono);letter-spacing:.07em;text-transform:uppercase;text-align:left}td,th{padding:10px 12px;border-bottom:1px solid var(--linea-2);vertical-align:top}.table-wrap{overflow-x:auto}
+/* barra superior con muchos pasos: solo el actual lleva nombre (evita desbordes) */
+.tb-in{gap:10px}.stepper{min-width:0;flex:1 1 auto;justify-content:center;gap:2px}.sdot:not([data-state="now"]) .lbl{display:none}.sdot{padding-left:4px;padding-right:4px}.sline{min-width:8px;flex:0 1 22px}.logo,.tb-tools{flex:none}
+@media(max-width:900px){.tb-btn .lbl{display:none}}@media(max-width:720px){.hero{padding:28px 20px 24px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* ── práctica adaptativa (prefijo pr-) ── */
+.pr-porque{display:flex;gap:8px;align-items:flex-start;background:#EEF4FB;border-radius:12px;padding:10px 12px;font-size:14px;margin:0 0 12px}.pr-porque .i{flex:none;margin-top:2px;color:#1F6FB2}
+.pr-ra{font-size:13.5px;color:var(--gris);margin:0 0 10px}.pr-lang{margin:0 0 10px}
+.pr-q{border:0;padding:0;margin:0}.pr-q legend{font:700 18px/1.4 var(--display);color:var(--tinta);margin-bottom:12px;padding:0}
+.pr-op{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--linea);border-radius:12px;padding:12px 14px;margin-bottom:8px;cursor:pointer;font-size:15.5px;min-height:48px;background:#fff}
+.pr-op:hover{border-color:var(--acero-claro)}.pr-op input{margin-top:3px;width:20px;height:20px;flex:none;accent-color:var(--brasa)}.pr-op:focus-within{outline:3px solid #1F6FB2;outline-offset:2px}
+.pr-op.pr-bien{border-color:var(--forjado);background:var(--forjado-suave)}.pr-op.pr-mal{border-color:var(--brasa);background:var(--brasa-suave)}
+.pr-fb{margin-top:12px}.pr-fb p{margin:6px 0 0}.pr-iaexp{margin-top:10px;border-left:4px solid #6B4FD8;padding:4px 12px;background:#F5F2FE;border-radius:0 10px 10px 0}
+.pr-bar{height:10px;background:var(--linea-2);border-radius:99px;overflow:hidden;width:120px;max-width:100%;margin-bottom:4px}.pr-bar span{display:block;height:100%;background:var(--forjado)}
+.pr-asig{margin-top:18px}.fa-ul{padding-left:18px;line-height:1.7}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #1F6FB2;outline-offset:2px}
+
+/* ══ Capa de accesibilidad WCAG 2.2 AA sobre forja-base.css (contraste ≥ 4.5:1 y nombres accesibles en el stepper) ══ */
+.btn-primary{background:#C9441F}.btn-primary:hover{background:#B5391A}
+.sh-step,.sh-lede,.help,.muted,.fa-foot p,.sub{color:#4F6680}
+.sdot:not([data-state="now"]) .lbl{display:inline!important;position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.bn-hint{color:#4F6680}
+</style></head>
+<body>
+<svg style="display:none" aria-hidden="true">
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></symbol>
+  <symbol id="i-quiz" viewBox="0 0 24 24"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8M13 12h8M13 18h8"/></symbol>
+  <symbol id="i-cards" viewBox="0 0 24 24"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></symbol>
+  <symbol id="i-archive" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 3v4M17 5h4M5 17v4M3 19h4"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></symbol>
+  <symbol id="i-form" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+  <symbol id="i-tablet" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M12 18h.01"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M6 14l1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></symbol>
+</svg>
+
+<div class="topbar">
+  <div class="tb-in">
+    <button class="logo" id="goHome" type="button" aria-label="Inicio" data-i18n-attr="aria-label:Inicio"><span class="anv"><svg class="i"><use href="#i-target"/></svg></span><span>ChemMath<em>IA</em></span></button>
+    <nav class="stepper" id="stepper" aria-label="Pasos" data-i18n-attr="aria-label:Pasos"></nav>
+    <div class="tb-tools"><div class="tb-lang" id="langBox"><select id="selLang" class="tb-sel" aria-label="Idioma" data-i18n-attr="aria-label:Idioma"></select></div><button class="tb-btn" id="btnIA" type="button"><svg class="i"><use href="#i-key"/></svg><span class="lbl" data-i18n="IA">IA</span></button><button class="tb-btn" id="btnHelp" type="button"><svg class="i"><use href="#i-help"/></svg><span class="lbl" data-i18n="Ayuda">Ayuda</span></button></div>
+  </div>
+  <div class="progress"><span id="progBar"></span></div>
+</div>
+
+<main id="app">
+<!-- 0 · INICIO: portada con el qué, el para quién y los autores -->
+<section class="screen" data-step="0">
+  <div class="hero">
+    <p class="eyebrow" data-i18n="hero.eyebrow">QUIMICA BASICA · Universidad Autónoma de Santo Domingo</p>
+    <h1 data-i18n="hero.h1">Practica lo que más <em>necesitas</em>, cuando lo necesitas</h1>
+    <p class="lede" data-i18n="hero.lede">Un diagnóstico inicial y una ruta de práctica que se adapta a ti, resultado de aprendizaje a resultado de aprendizaje. Siempre ves por qué te toca cada pregunta. Funciona sin clave y sin conexión.</p>
+    <div class="actions"><button class="btn btn-primary btn-big" id="btnStart" type="button"><svg class="i"><use href="#i-play"/></svg><span data-i18n="p.empezar">Empezar a practicar</span></button><button class="btn btn-ghost btn-big" id="btnProf" type="button"><svg class="i"><use href="#i-users"/></svg><span data-i18n="Profesorado">Profesorado</span></button></div>
+    <p class="fa-inicio" id="inicioProj"></p>
+    <div class="fa-autores"><span class="fa-autores-cap" data-i18n="Realizada por">Realizada por</span>
+      <div class="fa-autor"><span class="fa-av" style="--c:#E4572E">NQ</span><div><b>Nina Querubys Almonte Figuereo</b><small>Universidad Autónoma de Santo Domingo</small><a class="fa-orcid" href="https://orcid.org/0000-0003-3620-4243" target="_blank" rel="noopener">ORCID 0000-0003-3620-4243</a></div></div>
+      <p class="fa-idea" data-i18n="fa.idea">A partir de las deficiencias matemáticas que presentan los estudiantes para avanzar en la asignatura de Química Básica 014</p></div>
+  </div>
+  <div class="card pr-asig" id="asigInfo"></div>
+  <h2 class="sec-title" data-i18n="Cómo funciona">Cómo funciona</h2>
+  <div class="journey" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+    <div class="jstop" style="--c:#6B4FD8"><span class="jn">1</span><div class="ji"><svg class="i"><use href="#i-target"/></svg></div><b data-i18n="p.j1b">Diagnóstico</b><span data-i18n="p.j1s">Una pregunta por resultado de aprendizaje para saber de dónde partes.</span></div>
+    <div class="jstop" style="--c:#E4572E"><span class="jn">2</span><div class="ji"><svg class="i"><use href="#i-refresh"/></svg></div><b data-i18n="p.j2b">Práctica adaptativa</b><span data-i18n="p.j2s">Cada respuesta recalcula tu ruta. Siempre ves por qué te toca cada pregunta.</span></div>
+    <div class="jstop" style="--c:#0E8C7A"><span class="jn">3</span><div class="ji"><svg class="i"><use href="#i-check"/></svg></div><b data-i18n="p.j3b">Tu progreso</b><span data-i18n="p.j3s">Dominio por resultado de aprendizaje, con el olvido incluido.</span></div>
+  </div>
+  <h2 class="sec-title" data-i18n="Dónde va cada cosa">Dónde va cada cosa</h2>
+  <div class="zonas"><div class="zona l"><h4 data-i18n="Siempre en tu ordenador">Siempre en tu ordenador</h4><ul data-i18n="p.zl">
+<li>Las preguntas, tus respuestas y tu progreso, guardados en este navegador</li><li>La práctica funciona sin clave y sin conexión</li><li>Tu clave de IA, si la usas</li></ul></div>
+    <div class="zona n"><h4 data-i18n="Sale hacia tu proveedor de IA">Sale hacia tu proveedor de IA</h4><ul data-i18n="p.zn">
+<li>Solo si pides una explicación ampliada: la pregunta y la opción que elegiste, sin datos tuyos</li><li>Antes del primer envío ves lo que sale</li></ul></div></div>
+</section>
+
+<section class="screen" data-step="1">
+  <header class="sh" style="--c:#6B4FD8"><div class="sh-ico"><svg class="i"><use href="#i-target"/></svg></div><div><p class="sh-step" data-i18n="p.paso1">Paso 1 de 3</p><h2 data-i18n="Diagnóstico">Diagnóstico</h2><p class="sh-lede" data-i18n="p.diag.lede">Una pregunta de cada resultado de aprendizaje. No cuenta para la nota: sirve para que la práctica empiece donde más lo necesitas.</p></div></header>
+  <div class="card" id="diagBox"></div>
+</section>
+
+<section class="screen" data-step="2">
+  <header class="sh" style="--c:#E4572E"><div class="sh-ico"><svg class="i"><use href="#i-refresh"/></svg></div><div><p class="sh-step" data-i18n="p.paso2">Paso 2 de 3</p><h2 data-i18n="Práctica">Práctica</h2><p class="sh-lede" data-i18n="p.prac.lede">Responde, comprueba y lee la explicación. La siguiente pregunta se elige según tus respuestas.</p></div></header>
+  <div class="card" id="pracBox"></div>
+</section>
+
+<section class="screen" data-step="3">
+  <header class="sh" style="--c:#0E8C7A"><div class="sh-ico"><svg class="i"><use href="#i-check"/></svg></div><div><p class="sh-step" data-i18n="p.paso3">Paso 3 de 3</p><h2 data-i18n="Progreso">Progreso</h2><p class="sh-lede" data-i18n="p.prog.lede">Tu dominio estimado en cada resultado de aprendizaje. Baja con el tiempo si no practicas: es el olvido, y se recupera repasando.</p></div></header>
+  <div class="card" id="progBox"></div>
+  <div class="card"><h3 data-i18n="Tus datos">Tus datos</h3><p class="help" id="expHelp"></p>
+    <label class="fa-chk" id="consBox" hidden><input type="checkbox" id="consOk"> <span data-i18n="p.cons">He leído la hoja informativa del estudio y doy mi consentimiento para entregar este fichero.</span></label>
+    <div class="actions"><button class="btn btn-ghost" id="btnExp" type="button"><svg class="i"><use href="#i-download"/></svg><span data-i18n="p.exportar">Exportar mi progreso (anónimo)</span></button><button class="btn btn-ghost" id="btnReset" type="button"><svg class="i"><use href="#i-trash"/></svg><span data-i18n="Empezar de cero">Empezar de cero</span></button></div></div>
+</section>
+
+<section class="screen" data-step="4">
+  <header class="sh" style="--c:#1F6FB2"><div class="sh-ico"><svg class="i"><use href="#i-users"/></svg></div><div><p class="sh-step" data-i18n="Sección">Sección</p><h2 data-i18n="Profesorado">Profesorado</h2><p class="sh-lede" data-i18n="p.prof.lede">Analítica de ítems a partir de los ficheros que el alumnado te entregue voluntariamente, y exportación del banco de preguntas. Las propuestas son orientativas: los cambios los decides tú y se publican como versión nueva.</p></div></header>
+  <div class="card"><h3 data-i18n="Banco de preguntas">Banco de preguntas</h3><p class="help" id="bancoInfo"></p>
+    <div class="actions"><button class="btn btn-ghost" id="btnXml" type="button">Moodle XML</button><button class="btn btn-ghost" id="btnGift" type="button">GIFT</button><button class="btn btn-ghost" id="btnBancoCsv" type="button">CSV</button></div></div>
+  <div class="card"><h3 data-i18n="Analítica de ítems">Analítica de ítems</h3>
+    <div class="field"><label for="impFiles" data-i18n="p.imp">Ficheros exportados por el alumnado (JSON)</label><input type="file" id="impFiles" accept=".json,application/json" multiple></div>
+    <div id="anaBox"></div></div>
+</section>
+</main>
+
+<footer class="fa-foot"><hr><p><b>ChemMathIA</b> · Nina Querubys Almonte Figuereo · Universidad Autónoma de Santo Domingo. <span data-i18n="f.pie">Herramienta de apoyo: la IA puede equivocarse y la decisión final es tuya. Tus datos se guardan solo en este navegador.</span></p></footer>
+<div class="bottomnav"><div class="bn-in"><button class="btn btn-ghost" id="navBack" type="button"><svg class="i"><use href="#i-left"/></svg><span data-i18n="Atrás">Atrás</span></button><div class="bn-hint" id="navHint"></div><button class="btn btn-primary" id="navNext" type="button"><span id="navNextTxt">Siguiente</span><svg class="i"><use href="#i-right"/></svg></button></div></div>
+
+<div class="modal" id="mIA" role="dialog" aria-modal="true" aria-labelledby="mIAT"><div class="modal-box"><div class="modal-head"><h2 id="mIAT" data-i18n="Inteligencia artificial">Inteligencia artificial</h2><button type="button" data-close data-i18n="Cerrar">Cerrar</button></div><div class="modal-body">
+  <div class="field"><label for="selProv" data-i18n="Proveedor">Proveedor</label><select id="selProv"><option value="openai">OpenAI</option><option value="gemini">Google Gemini</option><option value="anthropic">Anthropic Claude</option></select></div>
+  <div class="field"><label for="apiKey" data-i18n="Tu clave de API">Tu clave de API</label><div class="keyrow"><input type="password" id="apiKey" autocomplete="off"><button class="eye" id="btnEye" type="button" aria-label="Ver" data-i18n-attr="aria-label:Ver"><svg class="i"><use href="#i-eye"/></svg></button></div></div>
+  <div class="field"><label for="selModelo" data-i18n="Modelo">Modelo</label><select id="selModelo"></select><input type="text" id="modelo" hidden autocomplete="off" placeholder="Escribe el nombre exacto del modelo" data-i18n-attr="placeholder:Escribe el nombre exacto del modelo" style="margin-top:8px"></div>
+  <div class="actions"><button class="btn btn-ghost btn-sm" id="btnModelos" type="button" data-i18n="Ver los modelos de mi clave">Ver los modelos de mi clave</button></div>
+  <p class="help" id="iaEstado" data-i18n="f.ia.ayuda">La clave se guarda solo en este navegador y se envía únicamente a tu proveedor. Cada persona usa la suya y paga su propio uso. Elige un modelo económico: este uso no necesita el más potente.</p></div></div></div>
+<div class="modal" id="mEnvio" role="dialog" aria-modal="true" aria-labelledby="mEnT"><div class="modal-box"><div class="modal-head"><h2 id="mEnT" data-i18n="Esto es lo que saldría hacia tu proveedor de IA">Esto es lo que saldría hacia tu proveedor de IA</h2><button type="button" data-close data-i18n="Cerrar">Cerrar</button></div><div class="modal-body"><div id="envioInfo"></div><pre class="fa-pre" id="envioTxt"></pre><label class="fa-chk" style="margin:12px 0"><input type="checkbox" id="envioOk"> <span data-i18n="f.envio.chk">He revisado la muestra y confirmo que puede salir de mi ordenador.</span></label><div class="actions"><button class="btn btn-primary" id="envioSi" type="button" disabled data-i18n="s.enviar">Enviar y analizar</button><button class="btn btn-ghost" id="envioNo" type="button" data-i18n="Cancelar">Cancelar</button></div></div></div></div>
+<div class="modal" id="mHelp" role="dialog" aria-modal="true" aria-labelledby="mHelpT"><div class="modal-box"><div class="modal-head"><h2 id="mHelpT" data-i18n="Ayuda">Ayuda</h2><button type="button" data-close data-i18n="Cerrar">Cerrar</button></div><div class="modal-body"><div class="glos" id="glos"></div></div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>const APP="chemmathia";const APP_NAME="ChemMathIA";const LOGO_ICON="target";const LANGS_ON=["es","en","pt"];
+"use strict";
+/* ── utilidades comunes (todas las apps Forja) ──────────────────────────────
+   Requiere que la app defina antes:  const APP = 'miapp';  (prefijo de almacenamiento)  */
+const $ = id => document.getElementById(id), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ico = n => `<svg class="i"><use href="#i-${n}"/></svg>`;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const uid = (p = '') => p + Math.random().toString(36).slice(2, 8);
+const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const wc = s => (String(s || '').trim().match(/[\p{L}\p{N}]+/gu) || []).length;
+const chunk = (a, n) => { const o = []; for (let i = 0; i < a.length; i += n) o.push(a.slice(i, i + n)); return o; };
+const nf = n => Math.round(n).toLocaleString(typeof locale === 'function' ? locale() : 'es-ES');
+const mmss = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
+const slug = s => norm(s).replace(/ /g, '_').slice(0, 40) || 'x';
+function toast(m, ms = 4200) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('on'), ms); }
+function dl(nombre, contenido, tipo) { const b = contenido instanceof Blob ? contenido : new Blob([contenido], {type: tipo}); const u = URL.createObjectURL(b); const a = document.createElement('a'); a.href = u; a.download = nombre; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 2500); }
+
+/* librerías externas (solo para LEER ficheros: Word, PDF, PowerPoint). Escribir Word/ZIP no necesita ninguna (70-report).
+   Cada librería tiene un espejo: si cdnjs falla (URL retirada, bloqueador, proxy), se prueba jsDelivr con la misma versión.
+   La CSP de build.py admite los dos orígenes. Las URLs están comprobadas contra el paquete npm de esa versión. */
+const LIB = {
+  mammoth: 'https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js',
+  jszip: 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js',
+  pdf: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
+  pdfw: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js',
+  docx: 'https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js'   // obsoleto: usa wordDeMarkdown / wordDeXml (sin red)
+};
+const LIB_ESPEJO = {
+  [LIB.mammoth]: 'https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js',
+  [LIB.jszip]: 'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js',
+  [LIB.pdf]: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js',
+  [LIB.pdfw]: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js'
+};
+const LIB_GLOBAL = {[LIB.mammoth]: 'mammoth', [LIB.jszip]: 'JSZip', [LIB.pdf]: 'pdfjsLib', [LIB.docx]: 'docx'};
+const _libNombre = u => (u.match(/\/(?:libs|npm)\/([^/@]+)/) || [, 'externa'])[1];
+const _cargaScript = u => new Promise((ok, ko) => { const s = document.createElement('script'); s.src = u; const tm = setTimeout(() => { s.remove(); ko(); }, 20000); s.onload = () => { clearTimeout(tm); ok(); }; s.onerror = () => { clearTimeout(tm); s.remove(); ko(); }; document.head.appendChild(s); });
+const _libCargadas = {};
+/* cargaLib([LIB.x, …]) carga en orden; cada una prueba cdnjs y luego su espejo; no recarga lo ya cargado */
+async function cargaLib(urls) {
+  for (const u of urls) {
+    const g = LIB_GLOBAL[u]; if ((g && window[g]) || _libCargadas[u]) continue;
+    let hecho = false, v_ok = u;
+    for (const v of [u, LIB_ESPEJO[u]].filter(Boolean)) { try { await _cargaScript(v); hecho = true; v_ok = v; break; } catch {} }
+    if (!hecho) throw new Error(navigator.onLine === false ? t('Sin conexión: hace falta internet para abrir este tipo de fichero la primera vez.') : t('No se pudo cargar la librería {0}. Puede que un bloqueador o la red de tu institución la impida; prueba otra red o desactiva el bloqueador en esta página.', _libNombre(u)));
+    _libCargadas[u] = v_ok;
+  }
+}
+
+/* huella SHA-256 (con alternativa para file:// sin contexto seguro) y canonización estable */
+const canon = v => v === null || typeof v !== 'object' ? JSON.stringify(v) : Array.isArray(v) ? '[' + v.map(canon).join(',') + ']' : '{' + Object.keys(v).filter(k => v[k] !== undefined).sort().map(k => JSON.stringify(k) + ':' + canon(v[k])).join(',') + '}';
+function sha256js(bytes) {
+  const pr = []; for (let n = 2; pr.length < 64; n++) if (pr.every(p => n % p)) pr.push(n);
+  const fr = x => Math.floor((x - Math.floor(x)) * 4294967296), K = pr.map(p => fr(Math.cbrt(p))), H = pr.slice(0, 8).map(p => fr(Math.sqrt(p)));
+  const l = bytes.length, pad = new Uint8Array(((l + 9 + 63) >> 6) << 6); pad.set(bytes); pad[l] = 0x80;
+  const dv = new DataView(pad.buffer); dv.setUint32(pad.length - 8, Math.floor(l * 8 / 4294967296)); dv.setUint32(pad.length - 4, (l * 8) >>> 0);
+  const rr = (x, n) => (x >>> n) | (x << (32 - n)), W = new Uint32Array(64);
+  for (let i = 0; i < pad.length; i += 64) {
+    for (let t = 0; t < 16; t++) W[t] = dv.getUint32(i + t * 4);
+    for (let t = 16; t < 64; t++) { const s0 = rr(W[t - 15], 7) ^ rr(W[t - 15], 18) ^ (W[t - 15] >>> 3), s1 = rr(W[t - 2], 17) ^ rr(W[t - 2], 19) ^ (W[t - 2] >>> 10); W[t] = (W[t - 16] + s0 + W[t - 7] + s1) >>> 0; }
+    let [a, b, c, d, e, f, g, hh] = H;
+    for (let t = 0; t < 64; t++) { const S1 = rr(e, 6) ^ rr(e, 11) ^ rr(e, 25), ch = (e & f) ^ (~e & g), t1 = (hh + S1 + ch + K[t] + W[t]) >>> 0, S0 = rr(a, 2) ^ rr(a, 13) ^ rr(a, 22), mj = (a & b) ^ (a & c) ^ (b & c), t2 = (S0 + mj) >>> 0; hh = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0; }
+    [a, b, c, d, e, f, g, hh].forEach((v, j) => H[j] = (H[j] + v) >>> 0);
+  }
+  return H.map(v => v.toString(16).padStart(8, '0')).join('');
+}
+async function sha256(str) {
+  const b = new TextEncoder().encode(str);
+  if (window.crypto?.subtle) { try { return [...new Uint8Array(await crypto.subtle.digest('SHA-256', b))].map(x => x.toString(16).padStart(2, '0')).join(''); } catch {} }
+  return sha256js(b);
+}
+
+/* ── persistencia local (IndexedDB). La app define:  let S = {...};  y opcionalmente  const KEYP = () => 'main';  ── */
+const dbP = new Promise((ok, ko) => { const r = indexedDB.open(APP, 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => ok(r.result); r.onerror = () => ko(r.error); });
+const kv = async (mode, fn) => { const d = await dbP; return new Promise((ok, ko) => { const tx = d.transaction('kv', mode), q = fn(tx.objectStore('kv')); tx.oncomplete = () => ok(q && q.result); tx.onerror = () => ko(tx.error); }); };
+const _key = () => (typeof KEYP === 'function' ? KEYP() : 'main');
+let _g;
+function guarda() { clearTimeout(_g); _g = setTimeout(() => kv('readwrite', s => s.put(S, _key())).catch(() => toast(t('No se pudo guardar en el navegador (¿demasiado material?)'))), 500); }
+/* guardado inmediato: úsalo justo después de pagar una llamada a la IA, para no perder el resultado si se cierra la pestaña */
+const guardaYa = () => { clearTimeout(_g); return kv('readwrite', s => s.put(S, _key())).catch(() => toast(t('No se pudo guardar en el navegador'))); };
+window.addEventListener('pagehide', () => { clearTimeout(_g); try { kv('readwrite', s => s.put(S, _key())); } catch {} });
+async function cargaEstado(key = _key()) { try { const p = await kv('readonly', s => s.get(key)); return p || null; } catch { return null; } }
+
+/* ── proveedores de IA con la clave de cada persona: OpenAI, Google Gemini, Anthropic Claude ──────────────
+   Mensajes: [{role:'system'|'user'|'assistant', content: string | [{t:'text',v}, {t:'img',mime,data:'data:...'}]}]
+   Uso:   const texto = await llm(msgs, {max: 2800});      const obj = await llmJSON(msgs, {max: 3500});
+   Las claves viven solo en localStorage de este navegador. La clave de OpenAI es compartida por todo el catálogo ('ia_openai_key'). */
+const PROV = {
+  openai: {n: 'OpenAI', m: 'gpt-6-luna', k: 'ia_openai_key'},
+  gemini: {n: 'Google Gemini', m: 'gemini-2.5-flash', k: APP + '_key_gemini'},
+  anthropic: {n: 'Anthropic Claude', m: 'claude-haiku-4-5-20251001', k: APP + '_key_anthropic'}
+};
+const getProv = () => PROV[localStorage.getItem(APP + '_prov')] ? localStorage.getItem(APP + '_prov') : 'openai';
+const getKey = (p = getProv()) => localStorage.getItem(PROV[p].k) || '';
+const getMod = (p = getProv()) => localStorage.getItem(APP + '_model_' + p) || PROV[p].m;
+const parseJ = tx => { tx = String(tx || '').trim().replace(/^```(?:json)?|```$/g, '').trim(); try { return JSON.parse(tx); } catch { const m = tx.match(/\{[\s\S]*\}/); if (m) try { return JSON.parse(m[0]); } catch {} } return null; };
+const partes = c => typeof c === 'string' ? [{t: 'text', v: c}] : c;
+function agrupa(msgs, rolA) { const o = []; for (const m of msgs.filter(m => m.role !== 'system')) { const r = m.role === 'assistant' ? rolA : 'user'; if (o.length && o.at(-1).role === r) o.at(-1).parts.push({t: 'text', v: '\n\n'}, ...partes(m.content)); else o.push({role: r, parts: [...partes(m.content)]}); } if (o.length && o[0].role !== 'user') o.unshift({role: 'user', parts: [{t: 'text', v: '.'}]}); return o; }
+const sysDe = msgs => msgs.filter(m => m.role === 'system').map(m => typeof m.content === 'string' ? m.content : m.content.map(p => p.v || '').join('')).join('\n\n');
+/* Un 429 no significa «sin saldo»: se clasifica por el CÓDIGO de error del proveedor, no por palabras sueltas del mensaje
+   (los avisos de límite por minuto de OpenAI enlazan a la página de facturación y los de Gemini dicen «quota» aunque haya saldo). */
+function errInfo(tx) { try { const j = JSON.parse(tx), e = j.error || j; return {code: String(e.code || e.type || ''), msg: String(e.message || ''), raw: String(tx)}; } catch { return {code: '', msg: String(tx || ''), raw: String(tx || '')}; } }
+function tipo429(tx) {   // 'saldo' | 'grande' (una sola petición supera el límite por minuto) | 'dia' | 'minuto' (se reintenta)
+  const e = errInfo(tx);
+  if (/insufficient_quota/i.test(e.code) || /credit balance is too low/i.test(e.msg)) return 'saldo';
+  if (/request too large/i.test(e.msg)) return 'grande';
+  if (/PerMinute|per[ _]minute|tokens per min|requests per min|\b(TPM|RPM)\b/i.test(e.raw)) return 'minuto';
+  if (/PerDay|per[ _]day|requests per day|\bRPD\b/i.test(e.raw)) return 'dia';
+  if (/exceeded your current quota/i.test(e.msg)) return 'saldo';
+  return 'minuto';
+}
+function esperaDe(r, tx, k) {   // la espera que pide el proveedor (cabecera o mensaje), con un mínimo exponencial; máximo 60 s
+  let s = parseFloat(r.headers.get('retry-after')) || 0; const m = String(tx);
+  let x = m.match(/try again in (?:(\d+)m)?([\d.]+)(ms|s)/i); if (x) s = Math.max(s, (+x[1] || 0) * 60 + (x[3] === 'ms' ? +x[2] / 1000 : +x[2]));
+  x = m.match(/"retryDelay"\s*:\s*"([\d.]+)s"/); if (x) s = Math.max(s, +x[1]);
+  return Math.min(60000, Math.max(2 ** (k + 1) * 1000, s * 1000 + 500));
+}
+function httpErr(st, tx, pv, mod) {
+  if (st === 401 || st === 403 || (pv === 'gemini' && st === 400 && /API key|API_KEY/i.test(tx))) return new Error(t('{0} no reconoce tu clave. Revísala en el botón «IA».', PROV[pv].n));
+  if (st === 404 || /model_not_found|not found|does not exist/i.test(tx)) return new Error(t('Tu clave no tiene acceso al modelo «{0}». Elige otro en el botón «IA».', mod));
+  const e = errInfo(tx), det = (e.msg || e.raw).replace(/\s+/g, ' ').slice(0, 220);
+  if ((st === 429 || st === 400) && /insufficient_quota|credit balance is too low/i.test(e.code + ' ' + e.msg)) return new Error(t('Tu cuenta de {0} no tiene saldo. Mensaje del proveedor: {1}', PROV[pv].n, det));
+  if (st === 429) { const k = tipo429(tx);
+    if (k === 'saldo') return new Error(t('Tu cuenta de {0} no tiene saldo. Mensaje del proveedor: {1}', PROV[pv].n, det));
+    if (k === 'grande') return new Error(t('Una sola petición supera el límite de tokens por minuto de tu cuenta de {0}: envía menos material o usa un modelo con más límite. Mensaje del proveedor: {1}', PROV[pv].n, det));
+    if (k === 'dia') return new Error(t('Has agotado el límite diario de tu cuenta de {0}. Mensaje del proveedor: {1}', PROV[pv].n, det));
+    return new Error(t('{0} sigue limitando las peticiones por minuto tras varios reintentos. Espera un minuto y vuelve a intentarlo. Mensaje del proveedor: {1}', PROV[pv].n, det)); }
+  if (st === 400 && /image|vision|multimodal|modalit/i.test(tx)) return new Error(t('El modelo «{0}» no admite imágenes. Elige uno con visión.', mod));
+  return new Error(`${PROV[pv].n} ${st}: ${String(tx).slice(0, 180)}`);
+}
+async function conReintentos(fn, pv) {
+  let ult = null;
+  for (let k = 0; k < 6; k++) {
+    let r; try { r = await fn(); } catch { if (k >= 2) throw new Error(t('No hay conexión con {0}.', PROV[pv].n)); await sleep(1500); continue; }
+    if (r.ok) return r;
+    if (r.status === 429 || r.status >= 500) {
+      const tx = await r.clone().text();
+      if (r.status === 429 && tipo429(tx) !== 'minuto') return r;   // sin saldo, límite diario o petición demasiado grande: reintentar no sirve
+      ult = r; if (k < 5) await sleep(r.status === 429 ? esperaDe(r, tx, k) : 2 ** (k + 1) * 1000); continue;
+    }
+    return r;
+  }
+  if (ult && ult.status === 429) return ult;   // httpErr lo explica con el mensaje del proveedor
+  throw new Error(t('{0} no responde ahora mismo. Inténtalo de nuevo en un momento.', PROV[pv].n));
+}
+async function llm(msgs, {json = false, max = 2800} = {}) {
+  const pv = getProv(), key = getKey(pv), mod = getMod(pv);
+  if (!key) throw new Error(t('Falta tu clave de IA. Pulsa el botón «IA», arriba.'));
+  if (pv === 'openai') {
+    /* los modelos nuevos rechazan max_tokens/temperature: se prueban variantes según el error */
+    const razona = /^(gpt-[56]|o\d)/.test(mod), o = {json, reasoning: razona, comp: razona, temp: !razona};
+    const mm = msgs.map(m => ({role: m.role, content: typeof m.content === 'string' ? m.content : m.content.map(p => p.t === 'text' ? {type: 'text', text: p.v} : {type: 'image_url', image_url: {url: p.data}})}));
+    for (let k = 0; k < 6; k++) {
+      const body = {model: mod, messages: mm};
+      if (o.json) body.response_format = {type: 'json_object'};
+      if (o.comp) body.max_completion_tokens = max * (o.reasoning ? 2 : 1); else body.max_tokens = max;
+      if (o.reasoning) body.reasoning_effort = 'low';
+      if (o.temp) body.temperature = 0.4;
+      const r = await conReintentos(() => fetch('https://api.openai.com/v1/chat/completions', {method: 'POST', headers: {'Content-Type': 'application/json', Authorization: 'Bearer ' + key}, body: JSON.stringify(body)}), pv);
+      if (r.ok) return (await r.json()).choices?.[0]?.message?.content || '';
+      const tx = await r.text();
+      if (r.status === 400) {
+        if (/reasoning_effort/i.test(tx) && o.reasoning) { o.reasoning = false; continue; }
+        if (/max_completion_tokens/i.test(tx) && o.comp) { o.comp = false; continue; }
+        if (/max_tokens/i.test(tx) && !o.comp) { o.comp = true; continue; }
+        if (/temperature/i.test(tx) && o.temp) { o.temp = false; continue; }
+        if (/response_format|json/i.test(tx) && o.json) { o.json = false; const u = mm.at(-1); if (typeof u.content === 'string') u.content += '\nResponde SOLO con JSON válido.'; else u.content.push({type: 'text', text: 'Responde SOLO con JSON válido.'}); continue; }
+      }
+      throw httpErr(r.status, tx, pv, mod);
+    }
+    throw new Error(t('OpenAI no responde ahora mismo.'));
+  }
+  if (pv === 'gemini') {
+    const sys = sysDe(msgs), cont = agrupa(msgs, 'model').map(m => ({role: m.role, parts: m.parts.map(p => p.t === 'text' ? {text: p.v} : {inline_data: {mime_type: p.mime, data: p.data.split(',')[1]}})}));
+    const body = {contents: cont, generationConfig: {maxOutputTokens: max, temperature: 0.4}};
+    if (sys) body.systemInstruction = {parts: [{text: sys}]};
+    if (json) body.generationConfig.responseMimeType = 'application/json';
+    const r = await conReintentos(() => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(mod)}:generateContent`, {method: 'POST', headers: {'Content-Type': 'application/json', 'x-goog-api-key': key}, body: JSON.stringify(body)}), pv);
+    const tx = await r.text(); if (!r.ok) throw httpErr(r.status, tx, pv, mod);
+    const j = JSON.parse(tx), txt = (j.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('');
+    if (!txt && j.promptFeedback?.blockReason) throw new Error(t('El proveedor ha bloqueado la respuesta ({0}).', j.promptFeedback.blockReason));
+    return txt;
+  }
+  const sys = sysDe(msgs), mm = agrupa(msgs, 'assistant').map(m => ({role: m.role, content: m.parts.map(p => p.t === 'text' ? {type: 'text', text: p.v} : {type: 'image', source: {type: 'base64', media_type: p.mime, data: p.data.split(',')[1]}})}));
+  if (json) mm.at(-1).content.push({type: 'text', text: '\n\nResponde SOLO con un objeto JSON válido, sin texto alrededor.'});
+  const r = await conReintentos(() => fetch('https://api.anthropic.com/v1/messages', {method: 'POST', headers: {'Content-Type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true'}, body: JSON.stringify({model: mod, max_tokens: max, system: sys, messages: mm})}), pv);
+  const tx = await r.text(); if (!r.ok) throw httpErr(r.status, tx, pv, mod);
+  return (JSON.parse(tx).content || []).filter(b => b.type === 'text').map(b => b.text).join('');
+}
+async function llmJSON(msgs, o = {}) { for (let k = 0; k < 2; k++) { const j = parseJ(await llm(msgs, {...o, json: true})); if (j && typeof j === 'object') return j; } throw new Error(t('La IA no devolvió una respuesta con el formato esperado. Inténtalo de nuevo.')); }
+async function listaModelos(pv = getProv()) {
+  const key = getKey(pv); if (!key) throw new Error(t('Primero pega tu clave.')); let r;
+  try {
+    if (pv === 'openai') r = await fetch('https://api.openai.com/v1/models', {headers: {Authorization: 'Bearer ' + key}});
+    else if (pv === 'gemini') r = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=100', {headers: {'x-goog-api-key': key}});
+    else r = await fetch('https://api.anthropic.com/v1/models?limit=100', {headers: {'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true'}});
+  } catch { throw new Error(t('No hay conexión con {0}.', PROV[pv].n)); }
+  const tx = await r.text(); if (!r.ok) throw httpErr(r.status, tx, pv, ''); const j = JSON.parse(tx);
+  if (pv === 'openai') return (j.data || []).map(m => m.id).filter(id => /^(gpt-|o\d|chatgpt-)/.test(id) && !/(audio|realtime|transcribe|tts|image|embedding|moderation|search|instruct|whisper|dall|davinci|babbage|codex|computer-use)/i.test(id)).sort();
+  if (pv === 'gemini') return (j.models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent')).map(m => m.name.replace(/^models\//, '')).sort();
+  return (j.data || []).map(m => m.id).sort();
+}
+
+/* ── verificación por código de lo que dice la IA, anonimización y Markdown seguro ──────────────────────────
+   Principio: la IA propone, el código comprueba. Nunca muestres como hecho una cita, una cifra o un recuento
+   que la IA afirme sin haberlo contrastado con el texto de origen. */
+
+/* texto normalizado con mapa a las posiciones originales */
+function normMap(s) {
+  let n = ''; const map = []; let sp = true;
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i].toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    if (/[\p{L}\p{N}]/u.test(c)) { for (const ch of c) { n += ch; map.push(i); } sp = false; }
+    else if (!sp) { n += ' '; map.push(i); sp = true; }
+  }
+  return {n, map};
+}
+let _nm = null;
+const nmat = mat => { if (!_nm || _nm.src !== mat) _nm = {src: mat, ...normMap(mat)}; return _nm; };
+/* ¿aparece la cita (literal, ignorando mayúsculas, tildes y puntuación) en el material? */
+function localiza(mat, cita, minLen = 12) { const q = norm(cita); if (q.length < minLen) return null; const m = nmat(mat), i = m.n.indexOf(q); return i < 0 ? null : [m.map[i], m.map[Math.min(i + q.length - 1, m.map.length - 1)]]; }
+const esFiel = (mat, cita) => !!localiza(mat, cita);
+/* extractos del material alrededor de las citas (para dar contexto sin enviar todo) */
+function ventanas(mat, citas, rad = 700, tope = 4200) {
+  const r = citas.map(c => localiza(mat, c)).filter(Boolean).map(([a, b]) => [Math.max(0, a - rad), Math.min(mat.length, b + rad)]).sort((x, y) => x[0] - y[0]), m = [];
+  for (const v of r) { const l = m.at(-1); if (l && v[0] <= l[1]) l[1] = Math.max(l[1], v[1]); else m.push([...v]); }
+  const t = m.map(([a, b]) => mat.slice(a, b).trim()).join('\n[…]\n'); return t.length > tope ? t.slice(0, tope) : t;
+}
+/* cifras que la IA menciona y no están en el material (ignora números pequeños) */
+const numsDe = t => new Set((String(t).match(/\d+(?:[.,]\d+)?/g) || []).map(x => x.replace(',', '.')));
+function numerosNuevos(texto, mat) { const m = numsDe(mat); return [...numsDe(texto)].filter(x => !m.has(x) && parseFloat(x) > 12); }
+
+/* datos personales: se enmascaran antes de enviar nada a un proveedor externo */
+const PII = [['CORREO', /[\w.+-]+@[\w-]+\.[\w.-]+/g], ['ID', /\b\d{8}[A-HJ-NP-TV-Z]\b|\b[XYZ]\d{7}[A-Z]\b/gi], ['TELÉFONO', /(?:\+\d{2}\s?)?\b[6-9]\d{2}[\s.-]?\d{3}[\s.-]?\d{3}\b/g]];
+function scrub(txt, nombre = '') {
+  let n = 0, t = String(txt ?? ''); PII.forEach(([tag, rx]) => { t = t.replace(rx, () => { n++; return `[${tag}]`; }); });
+  const nm = new Set(norm(nombre).split(' ').filter(w => w.length >= 3));
+  t = t.replace(/[\p{L}][\p{L}'’-]*/gu, w => nm.has(norm(w)) ? (n++, '[PERSONA]') : w);
+  return {t, n};
+}
+const cuentaPII = txt => PII.reduce((n, [, rx]) => n + ((String(txt).match(rx) || []).length), 0);
+
+/* Markdown mínimo y seguro (escapa antes de formatear) */
+function md(s) {
+  const inl = x => esc(x).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/(^|[\s(])\*([^*\n]+)\*/g, '$1<i>$2</i>').replace(/`([^`]+)`/g, '<code>$1</code>');
+  const out = []; let lst = null; const cierra = () => { if (lst) { out.push(`</${lst}>`); lst = null; } };
+  for (const raw of String(s || '').split('\n')) {
+    const l = raw.trimEnd(); let m; if (!l.trim()) { cierra(); continue; }
+    if (m = l.match(/^#{1,4}\s+(.*)/)) { cierra(); out.push(`<h4>${inl(m[1])}</h4>`); continue; }
+    if (m = l.match(/^\s*[-*•]\s+(.*)/)) { if (lst !== 'ul') { cierra(); out.push('<ul>'); lst = 'ul'; } out.push(`<li>${inl(m[1])}</li>`); continue; }
+    if (m = l.match(/^\s*\d+[.)]\s+(.*)/)) { if (lst !== 'ol') { cierra(); out.push('<ol>'); lst = 'ol'; } out.push(`<li>${inl(m[1])}</li>`); continue; }
+    cierra(); out.push(`<p>${inl(l)}</p>`);
+  }
+  cierra(); return out.join('');
+}
+
+/* ── navegación Forja: barra superior, stepper, barra inferior, ventanas, ayuda y ajustes de IA ─────────────
+   La app define (en app.js; se leen al ejecutar, no al cargar el módulo) y llama a iniciaUI() al arrancar:
+     const STEPS  = ['Inicio', 'Paso 1', ...];                   // etiquetas del stepper (la actual se muestra con nombre)
+     const NAV    = [['Empezar',''], ['Siguiente: …','pista'], …]; // [texto del botón «siguiente», pista de la barra inferior] por pantalla
+     const RENDER = {0: pintaInicio, 1: pintaX, …};               // funciones que pintan cada pantalla al entrar
+     const GLOS   = [['Título','Texto'], …];                       // ayuda
+   Idiomas: STEPS, NAV, GLOS y HUBS se escriben en español y se traducen con t() (módulo 65-i18n; diccionario I18N en src/i18n.js).
+   Opcionales:  const CAN_NEXT = i => true|'mensaje';  // validación antes de avanzar
+                const HUBS = ['Glosario', 'Progreso'];  // secciones fuera del recorrido lineal: pantallas con data-step = STEPS.length + k.
+                // Al entrar en una sección el stepper muestra solo su nombre, la barra de progreso se vacía y «Atrás»/«Siguiente» vuelven al inicio. */
+let step = 0;
+const esHub = i => i >= STEPS.length;
+function buildStepper() {
+  if (esHub(step)) {
+    const nombre = (typeof HUBS !== 'undefined' && HUBS[step - STEPS.length]) || '';
+    $('stepper').innerHTML = `<button class="sdot" type="button" data-go="0" data-state="done"><span class="n">${ico('left')}</span><span class="lbl">${esc(t('Inicio'))}</span></button><span class="sline on"></span><button class="sdot" type="button" data-state="now" aria-current="page"><span class="n">${ico(typeof LOGO_ICON === 'string' ? LOGO_ICON : 'bulb')}</span><span class="lbl">${esc(t(nombre))}</span></button>`;
+    $$('#stepper [data-go]').forEach(b => b.onclick = () => go(+b.dataset.go)); return;
+  }
+  $('stepper').innerHTML = STEPS.map((s, i) => `${i ? `<span class="sline${i <= step ? ' on' : ''}"></span>` : ''}<button class="sdot" type="button" data-go="${i}" data-state="${i < step ? 'done' : i === step ? 'now' : ''}" ${i === step ? 'aria-current="step"' : ''}><span class="n">${i < step ? ico('check') : i === 0 ? ico(typeof LOGO_ICON === 'string' ? LOGO_ICON : 'bulb') : i}</span><span class="lbl">${esc(t(s))}</span></button>`).join('');
+  $$('#stepper [data-go]').forEach(b => b.onclick = () => go(+b.dataset.go));
+}
+function updateNav() { const N = NAV[step] || ['Volver al inicio', '']; $('navBack').classList.toggle('hidden', step === 0 || esHub(step)); $('navNextTxt').textContent = t(N[0]); $('navHint').textContent = N[1] ? t(N[1]) : ''; }
+function go(i) {
+  step = i; $$('.screen').forEach(s => s.classList.toggle('on', +s.dataset.step === i)); $('progBar').style.width = esHub(i) ? '0%' : (i / (STEPS.length - 1) * 100) + '%';
+  (RENDER[i] || (() => {}))(); buildStepper(); updateNav(); window.scrollTo({top: 0, behavior: 'instant'});
+}
+$('goHome').onclick = () => go(0);
+$('navBack').onclick = () => { if (step > 0) go(step - 1); };
+$('navNext').onclick = () => { if (esHub(step)) return go(0); const ok = typeof CAN_NEXT === 'function' ? CAN_NEXT(step) : true; if (ok !== true && ok) return toast(ok); go(step === STEPS.length - 1 ? 0 : step + 1); };
+
+/* ventanas modales (Escape y clic fuera cierran; data-close en el botón) */
+const _cierres = {};   // id de modal → función a ejecutar al cerrar
+$$('.modal').forEach(m => m.addEventListener('click', ev => { if (ev.target === m || ev.target.hasAttribute('data-close')) { m.classList.remove('on'); _cierres[m.id]?.(); } }));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $$('.modal.on').forEach(m => { m.classList.remove('on'); _cierres[m.id]?.(); }); });
+/* Ajustes de IA. El modelo se elige en un <select> (no en <input list>: un <datalist> con el campo ya relleno solo muestra
+   las opciones que coinciden con lo escrito, y la lista «no se carga» a ojos de la persona). «Otro modelo…» abre un campo libre. */
+const OTRO_MODELO = '__otro';
+function pintaModelos(pv = getProv()) {
+  const sel = $('selModelo'); if (!sel) return;
+  let ml = []; try { ml = JSON.parse(localStorage.getItem(APP + '_models_' + pv) || '[]'); } catch {}
+  const act = getMod(pv), lista = [...new Set([act, ...ml, PROV[pv].m])].filter(Boolean);
+  sel.innerHTML = lista.map(m => `<option value="${esc(m)}">${esc(m)}${m === act ? ' · ' + esc(t('actual')) : ''}${ml.length && !ml.includes(m) ? ' · ' + esc(t('no aparece en tu clave')) : ''}</option>`).join('')
+    + `<option value="${OTRO_MODELO}">${esc(t('Otro modelo (escribirlo)…'))}</option>`;
+  sel.value = act; $('modelo').value = act; $('modelo').hidden = true;
+}
+function cargaIA() { const pv = getProv(); $('selProv').value = pv; $('apiKey').value = getKey(pv); $('apiKey').placeholder = KPH[pv]; pintaModelos(pv); }
+/* pide a la API del proveedor los modelos de ESA clave y los pone en el desplegable (silencio: sin mensaje si falta la clave) */
+async function cargaModelos(silencio = false) {
+  const st = $('iaEstado'), pv = getProv();
+  if (!getKey(pv)) { if (!silencio) st.textContent = t('Primero pega tu clave.'); return []; }
+  st.textContent = t('Cargando los modelos de tu clave…');
+  try {
+    const l = await listaModelos(pv); if (pv !== getProv()) return l;
+    localStorage.setItem(APP + '_models_' + pv, JSON.stringify(l)); pintaModelos(pv);
+    st.textContent = l.length ? t('{0} modelos disponibles en tu clave: elígelo en el desplegable.', l.length) : t('Tu clave no devolvió ningún modelo de texto. Escribe el nombre con «Otro modelo».');
+    return l;
+  } catch (e) { st.textContent = e.message; return []; }
+}
+const KPH = {openai: 'sk-proj-…', gemini: 'AIza…', anthropic: 'sk-ant-…'};
+/* iniciaUI(): llámala UNA vez desde app.js, al final, justo antes de go(0). Enlaza la ayuda y los ajustes de IA.
+   (No se hace al cargar el módulo porque GLOS y el resto de constantes de la app aún no existen en ese momento.) */
+function iniciaUI() {
+  if (typeof initI18n === 'function') initI18n();
+  window.addEventListener('langchange', () => { if ($('btnHelp')) $('glos').innerHTML = (typeof GLOS !== 'undefined' ? GLOS : []).map(g => `<div><b>${esc(t(g[0]))}</b><span>${esc(t(g[1]))}</span></div>`).join(''); (RENDER[step] || (() => {}))(); buildStepper(); updateNav(); if ($('mIA') && $('mIA').classList.contains('on')) cargaIA(); });
+  if ($('btnHelp')) { $('glos').innerHTML = (typeof GLOS !== 'undefined' ? GLOS : []).map(g => `<div><b>${esc(t(g[0]))}</b><span>${esc(t(g[1]))}</span></div>`).join(''); $('btnHelp').onclick = () => $('mHelp').classList.add('on'); }
+  if ($('btnIA')) {
+    const sinLista = () => { try { return !JSON.parse(localStorage.getItem(APP + '_models_' + getProv()) || '[]').length; } catch { return true; } };
+    $('selProv').onchange = () => { localStorage.setItem(APP + '_prov', $('selProv').value); cargaIA(); if (getKey() && sinLista()) cargaModelos(true); };
+    let _kt; $('apiKey').oninput = () => { const pv = getProv(); localStorage.setItem(PROV[pv].k, $('apiKey').value.trim()); localStorage.removeItem(APP + '_models_' + pv); clearTimeout(_kt); _kt = setTimeout(() => { if ($('apiKey').value.trim().length >= 20) cargaModelos(true); }, 900); };
+    $('selModelo').onchange = () => { const v = $('selModelo').value; if (v === OTRO_MODELO) { $('modelo').hidden = false; $('modelo').value = ''; $('modelo').focus(); return; } $('modelo').hidden = true; localStorage.setItem(APP + '_model_' + getProv(), v); };
+    $('modelo').oninput = () => localStorage.setItem(APP + '_model_' + getProv(), $('modelo').value.trim() || PROV[getProv()].m);
+    $('modelo').onchange = () => pintaModelos();
+    $('btnEye').onclick = () => { const k = $('apiKey'); k.type = k.type === 'password' ? 'text' : 'password'; };
+    $('btnModelos').onclick = () => cargaModelos(false);
+    $('btnIA').onclick = () => { cargaIA(); $('mIA').classList.add('on'); if (getKey() && sinLista()) cargaModelos(true); };
+  }
+}
+/* ¿hay clave? si no, abre los ajustes de IA y avisa */
+function pideClave() { if (getKey()) return true; if ($('mIA')) { cargaIA(); $('mIA').classList.add('on'); } toast(t('Pega tu clave de IA para continuar')); return false; }
+
+/* ── idiomas: español (por defecto), inglés y portugués; opcionales: català, euskara y galego (app.json → langs) ─────────────────────────────────────────────────
+   El español es el idioma de origen: está escrito en el HTML y en el JS. Las demás lenguas se traducen con diccionarios.
+   Dos formas de marcar texto traducible (una sola función, t(), y un diccionario por idioma):
+     · HTML estático:   <span data-i18n="clave">Texto en español</span>
+                        <input data-i18n-attr="placeholder:clave;aria-label:otra" placeholder="…">
+       En español se conserva el texto del HTML; en los demás idiomas se sustituye por I18N[lang][clave] (HTML de confianza: nunca metas
+       datos de la persona en el diccionario). Envuelve en <span> solo el texto, no los iconos ni los botones enteros.
+     · JavaScript:      t('Texto en español con {0} huecos', valor)   → la propia frase en español es la clave (estilo gettext)
+                        t('msg.clave')                                → clave corta; su texto en español va en I18N.es['msg.clave']
+   La app define (en src/i18n.js, se lee al ejecutar):   const I18N = {en: {…}, pt: {…}, es: {…solo claves cortas…}};
+   Este módulo trae I18N_BASE con todo lo que ponen los módulos de Forja (errores de IA, ajustes, avisos); la app puede sobrescribirlo.
+   build.py inyecta  const LANGS_ON = ["es","en","pt"]  desde app.json → langs  (con un solo idioma el selector no se muestra).
+   Reglas que evitan fallos reales:
+     · Guarda DATOS en el estado, no frases ya traducidas; traduce al pintar (si no, al cambiar de idioma quedan frases viejas).
+     · Cada pantalla se repinta al cambiar de idioma (evento «langchange» → RENDER[step]).
+     · A la IA se le pide el idioma con INSTR_IDIOMA(); las citas literales del material se copian en su idioma original. */
+const LANGS = {es: 'Español', ca: 'Català', eu: 'Euskara', gl: 'Galego', en: 'English', pt: 'Português'};   // ca, eu y gl: opcionales (lenguas cooficiales de España)
+const IA_LANG = {es: 'español', ca: 'català', eu: 'euskara (vasco)', gl: 'galego (gallego)', en: 'English', pt: 'português'};   // cómo se le nombra el idioma a la IA
+const LOCALE = {es: 'es-ES', ca: 'ca-ES', eu: 'eu-ES', gl: 'gl-ES', en: 'en-GB', pt: 'pt-PT'};            // formatos de número y fecha
+const langsOn = () => (typeof LANGS_ON !== 'undefined' ? LANGS_ON : ['es', 'en', 'pt']).filter(l => LANGS[l]);
+let LANG = 'es', _D = null;
+const locale = () => LOCALE[LANG] || 'es-ES';
+const langIA = () => IA_LANG[LANG] || 'español';
+/* frase para añadir a CADA prompt cuya respuesta ve la persona: la IA escribe en su idioma, pero ids, claves JSON y citas literales no se tocan */
+const INSTR_IDIOMA = () => `Escribe todos los textos de tu respuesta (los valores de los campos JSON) en ${langIA()}. No traduzcas los nombres de las claves JSON, los identificadores ni las citas literales del material: cópialas en su idioma original, sin cambiar nada.`;
+
+const I18N_BASE = {
+  en: {
+    'Inicio': 'Home', 'Ayuda': 'Help', 'IA': 'AI', 'Pasos': 'Steps', 'Atrás': 'Back', 'Siguiente': 'Next', 'Cerrar': 'Close', 'Cancelar': 'Cancel', 'Idioma': 'Language',
+    'Volver al inicio': 'Back to the start', 'Inteligencia artificial': 'Artificial intelligence', 'Proveedor': 'Provider', 'Tu clave de API': 'Your API key', 'Ver': 'Show', 'Modelo': 'Model',
+    'Ver los modelos de mi clave': 'Show the models available for my key',
+    'f.ia.ayuda': 'The key is stored only in this browser and sent only to your provider. Each person uses their own key and pays for their own use. Choose an inexpensive model: this use does not need the most powerful one.',
+    'Esto es lo que saldría hacia tu proveedor de IA': 'This is what would be sent to your AI provider',
+    'f.envio.chk': 'I have reviewed the sample and confirm that it may leave my computer.',
+    'Muestra del envío:': 'Sample of what is sent:', 'Realizada entre': 'Created by', 'Realizada por': 'Created by',
+    'Cómo funciona': 'How it works', 'Dónde va cada cosa': 'Where everything goes',
+    'Siempre en tu ordenador': 'Always on your computer', 'Sale hacia tu proveedor de IA': 'Sent to your AI provider',
+    'No se pudo cargar la librería {0}. Puede que un bloqueador o la red de tu institución la impida; prueba otra red o desactiva el bloqueador en esta página.': "Could not load the {0} library. A content blocker or your institution's network may be preventing it; try another network or disable the blocker on this page.",
+    'Sin conexión: hace falta internet para abrir este tipo de fichero la primera vez.': "Offline: an internet connection is needed to open this type of file the first time.",
+    'No se pudo guardar en el navegador (¿demasiado material?)': 'Could not save in the browser (too much material?)', 'No se pudo guardar en el navegador': 'Could not save in the browser',
+    '{0} no reconoce tu clave. Revísala en el botón «IA».': '{0} does not recognise your key. Check it with the “AI” button.',
+    'Tu clave no tiene acceso al modelo «{0}». Elige otro en el botón «IA».': 'Your key has no access to the model “{0}”. Choose another one with the “AI” button.',
+    'Tu cuenta de {0} no tiene saldo. Mensaje del proveedor: {1}': "Your {0} account has no balance. Provider message: {1}",
+    'Una sola petición supera el límite de tokens por minuto de tu cuenta de {0}: envía menos material o usa un modelo con más límite. Mensaje del proveedor: {1}': "A single request exceeds the tokens-per-minute limit of your {0} account: send less material or use a model with a higher limit. Provider message: {1}",
+    'Has agotado el límite diario de tu cuenta de {0}. Mensaje del proveedor: {1}': "You have used up the daily limit of your {0} account. Provider message: {1}",
+    '{0} sigue limitando las peticiones por minuto tras varios reintentos. Espera un minuto y vuelve a intentarlo. Mensaje del proveedor: {1}': "{0} is still rate-limiting requests per minute after several retries. Wait a minute and try again. Provider message: {1}",
+    'El modelo «{0}» no admite imágenes. Elige uno con visión.': 'The model “{0}” does not accept images. Choose one with vision.',
+    'No hay conexión con {0}.': 'No connection to {0}.', '{0} no responde ahora mismo. Inténtalo de nuevo en un momento.': '{0} is not responding right now. Please try again in a moment.',
+    'Falta tu clave de IA. Pulsa el botón «IA», arriba.': 'Your AI key is missing. Press the “AI” button at the top.', 'OpenAI no responde ahora mismo.': 'OpenAI is not responding right now.',
+    'El proveedor ha bloqueado la respuesta ({0}).': 'The provider blocked the response ({0}).',
+    'La IA no devolvió una respuesta con el formato esperado. Inténtalo de nuevo.': 'The AI did not return a response in the expected format. Please try again.',
+    'Primero pega tu clave.': 'Paste your key first.', '{0} modelos disponibles en tu clave; escribe o elige uno.': '{0} models available for your key; type or choose one.',
+    'Pega tu clave de IA para continuar': 'Paste your AI key to continue',
+    'El PowerPoint no tiene diapositivas': 'The PowerPoint has no slides', 'Formato no admitido (usa Word, PDF, PowerPoint, texto, imágenes, audio o vídeo)': 'Unsupported format (use Word, PDF, PowerPoint, text, images, audio or video)',
+    '«{0}» pesa más de 600 MB: exporta solo el audio (MP3 o WAV) y súbelo en su lugar.': '“{0}” is larger than 600 MB: export only the audio (MP3 or WAV) and upload that instead.',
+    'No se pudo leer el audio de «{0}». Prueba a exportarlo como MP3 o WAV.': 'Could not read the audio of “{0}”. Try exporting it as MP3 or WAV.',
+    'Para transcribir necesitas una clave de OpenAI o de Gemini (Claude no transcribe audio). Añádela en el botón «IA».': 'To transcribe you need an OpenAI or Gemini key (Claude does not transcribe audio). Add it with the “AI” button.',
+    'actual': "current",
+    'no aparece en tu clave': "not available for your key",
+    'Otro modelo (escribirlo)…': "Another model (type it)…",
+    'Escribe el nombre exacto del modelo': "Type the exact model name",
+    'Cargando los modelos de tu clave…': "Loading the models for your key…",
+    '{0} modelos disponibles en tu clave: elígelo en el desplegable.': "{0} models available for your key: choose one from the drop-down list.",
+    'Tu clave no devolvió ningún modelo de texto. Escribe el nombre con «Otro modelo».': "Your key returned no text models. Type the name with “Another model”."
+  },
+  pt: {
+    'Inicio': 'Início', 'Ayuda': 'Ajuda', 'IA': 'IA', 'Pasos': 'Passos', 'Atrás': 'Voltar', 'Siguiente': 'Seguinte', 'Cerrar': 'Fechar', 'Cancelar': 'Cancelar', 'Idioma': 'Idioma',
+    'Volver al inicio': 'Voltar ao início', 'Inteligencia artificial': 'Inteligência artificial', 'Proveedor': 'Fornecedor', 'Tu clave de API': 'A sua chave de API', 'Ver': 'Mostrar', 'Modelo': 'Modelo',
+    'Ver los modelos de mi clave': 'Ver os modelos disponíveis na minha chave',
+    'f.ia.ayuda': 'A chave é guardada apenas neste navegador e enviada apenas ao seu fornecedor. Cada pessoa usa a sua própria chave e paga a sua utilização. Escolha um modelo económico: esta utilização não precisa do mais potente.',
+    'Esto es lo que saldría hacia tu proveedor de IA': 'Isto é o que seria enviado ao seu fornecedor de IA',
+    'f.envio.chk': 'Revi a amostra e confirmo que pode sair do meu computador.',
+    'Muestra del envío:': 'Amostra do que é enviado:', 'Realizada entre': 'Realizada por', 'Realizada por': 'Realizada por',
+    'Cómo funciona': 'Como funciona', 'Dónde va cada cosa': 'Para onde vai cada coisa',
+    'Siempre en tu ordenador': 'Sempre no seu computador', 'Sale hacia tu proveedor de IA': 'Enviado ao seu fornecedor de IA',
+    'No se pudo cargar la librería {0}. Puede que un bloqueador o la red de tu institución la impida; prueba otra red o desactiva el bloqueador en esta página.': "Não foi possível carregar a biblioteca {0}. Um bloqueador ou a rede da sua instituição pode estar a impedi-la; experimente outra rede ou desative o bloqueador nesta página.",
+    'Sin conexión: hace falta internet para abrir este tipo de fichero la primera vez.': "Sem ligação: é preciso internet para abrir este tipo de ficheiro pela primeira vez.",
+    'No se pudo guardar en el navegador (¿demasiado material?)': 'Não foi possível guardar no navegador (demasiado material?)', 'No se pudo guardar en el navegador': 'Não foi possível guardar no navegador',
+    '{0} no reconoce tu clave. Revísala en el botón «IA».': '{0} não reconhece a sua chave. Verifique-a no botão «IA».',
+    'Tu clave no tiene acceso al modelo «{0}». Elige otro en el botón «IA».': 'A sua chave não tem acesso ao modelo «{0}». Escolha outro no botão «IA».',
+    'Tu cuenta de {0} no tiene saldo. Mensaje del proveedor: {1}': "A sua conta {0} não tem saldo. Mensagem do fornecedor: {1}",
+    'Una sola petición supera el límite de tokens por minuto de tu cuenta de {0}: envía menos material o usa un modelo con más límite. Mensaje del proveedor: {1}': "Um único pedido excede o limite de tokens por minuto da sua conta {0}: envie menos material ou use um modelo com mais limite. Mensagem do fornecedor: {1}",
+    'Has agotado el límite diario de tu cuenta de {0}. Mensaje del proveedor: {1}': "Esgotou o limite diário da sua conta {0}. Mensagem do fornecedor: {1}",
+    '{0} sigue limitando las peticiones por minuto tras varios reintentos. Espera un minuto y vuelve a intentarlo. Mensaje del proveedor: {1}': "{0} continua a limitar os pedidos por minuto após várias tentativas. Aguarde um minuto e tente novamente. Mensagem do fornecedor: {1}",
+    'El modelo «{0}» no admite imágenes. Elige uno con visión.': 'O modelo «{0}» não aceita imagens. Escolha um com visão.',
+    'No hay conexión con {0}.': 'Sem ligação a {0}.', '{0} no responde ahora mismo. Inténtalo de nuevo en un momento.': '{0} não está a responder neste momento. Tente novamente daqui a pouco.',
+    'Falta tu clave de IA. Pulsa el botón «IA», arriba.': 'Falta a sua chave de IA. Prima o botão «IA», em cima.', 'OpenAI no responde ahora mismo.': 'A OpenAI não está a responder neste momento.',
+    'El proveedor ha bloqueado la respuesta ({0}).': 'O fornecedor bloqueou a resposta ({0}).',
+    'La IA no devolvió una respuesta con el formato esperado. Inténtalo de nuevo.': 'A IA não devolveu uma resposta no formato esperado. Tente novamente.',
+    'Primero pega tu clave.': 'Cole primeiro a sua chave.', '{0} modelos disponibles en tu clave; escribe o elige uno.': '{0} modelos disponíveis na sua chave; escreva ou escolha um.',
+    'Pega tu clave de IA para continuar': 'Cole a sua chave de IA para continuar',
+    'El PowerPoint no tiene diapositivas': 'O PowerPoint não tem diapositivos', 'Formato no admitido (usa Word, PDF, PowerPoint, texto, imágenes, audio o vídeo)': 'Formato não suportado (use Word, PDF, PowerPoint, texto, imagens, áudio ou vídeo)',
+    '«{0}» pesa más de 600 MB: exporta solo el audio (MP3 o WAV) y súbelo en su lugar.': '«{0}» tem mais de 600 MB: exporte apenas o áudio (MP3 ou WAV) e carregue-o em vez disso.',
+    'No se pudo leer el audio de «{0}». Prueba a exportarlo como MP3 o WAV.': 'Não foi possível ler o áudio de «{0}». Tente exportá-lo como MP3 ou WAV.',
+    'Para transcribir necesitas una clave de OpenAI o de Gemini (Claude no transcribe audio). Añádela en el botón «IA».': 'Para transcrever precisa de uma chave da OpenAI ou do Gemini (o Claude não transcreve áudio). Adicione-a no botão «IA».',
+    'actual': "atual",
+    'no aparece en tu clave': "não aparece na sua chave",
+    'Otro modelo (escribirlo)…': "Outro modelo (escrevê-lo)…",
+    'Escribe el nombre exacto del modelo': "Escreva o nome exato do modelo",
+    'Cargando los modelos de tu clave…': "A carregar os modelos da sua chave…",
+    '{0} modelos disponibles en tu clave: elígelo en el desplegable.': "{0} modelos disponíveis na sua chave: escolha-o na lista pendente.",
+    'Tu clave no devolvió ningún modelo de texto. Escribe el nombre con «Otro modelo».': "A sua chave não devolveu nenhum modelo de texto. Escreva o nome com «Outro modelo»."
+  },
+  ca: {
+    'Inicio': "Inici",
+    'Ayuda': "Ajuda",
+    'IA': "IA",
+    'Pasos': "Passos",
+    'Atrás': "Enrere",
+    'Siguiente': "Següent",
+    'Cerrar': "Tancar",
+    'Cancelar': "Cancel·lar",
+    'Idioma': "Idioma",
+    'Volver al inicio': "Tornar a l’inici",
+    'Inteligencia artificial': "Intel·ligència artificial",
+    'Proveedor': "Proveïdor",
+    'Tu clave de API': "La teva clau d’API",
+    'Ver': "Veure",
+    'Modelo': "Model",
+    'Ver los modelos de mi clave': "Veure els models de la meva clau",
+    'f.ia.ayuda': "La clau es desa només en aquest navegador i s’envia únicament al teu proveïdor. Cada persona fa servir la seva i paga el seu ús. Tria un model econòmic: aquest ús no necessita el més potent.",
+    'Esto es lo que saldría hacia tu proveedor de IA': "Això és el que sortiria cap al teu proveïdor d’IA",
+    'f.envio.chk': "He revisat la mostra i confirmo que pot sortir del meu ordinador.",
+    'Muestra del envío:': "Mostra de l’enviament:",
+    'Realizada entre': "Realitzada per",
+    'Realizada por': "Realitzada per",
+    'Cómo funciona': "Com funciona",
+    'Dónde va cada cosa': "On va cada cosa",
+    'Siempre en tu ordenador': "Sempre al teu ordinador",
+    'Sale hacia tu proveedor de IA': "Surt cap al teu proveïdor d’IA",
+    'No se pudo cargar la librería {0}. Puede que un bloqueador o la red de tu institución la impida; prueba otra red o desactiva el bloqueador en esta página.': "No s’ha pogut carregar la biblioteca {0}. Potser un bloquejador o la xarxa de la teua institució ho impedeix; prova una altra xarxa o desactiva el bloquejador en aquesta pàgina.",
+    'Sin conexión: hace falta internet para abrir este tipo de fichero la primera vez.': "Sense connexió: cal internet per a obrir aquest tipus de fitxer la primera vegada.",
+    'No se pudo guardar en el navegador (¿demasiado material?)': "No s’ha pogut desar al navegador (massa material?)",
+    'No se pudo guardar en el navegador': "No s’ha pogut desar al navegador",
+    '{0} no reconoce tu clave. Revísala en el botón «IA».': "{0} no reconeix la teva clau. Revisa-la al botó «IA».",
+    'Tu clave no tiene acceso al modelo «{0}». Elige otro en el botón «IA».': "La teva clau no té accés al model «{0}». Tria’n un altre al botó «IA».",
+    'Tu cuenta de {0} no tiene saldo. Mensaje del proveedor: {1}': "El teu compte de {0} no té saldo. Missatge del proveïdor: {1}",
+    'Una sola petición supera el límite de tokens por minuto de tu cuenta de {0}: envía menos material o usa un modelo con más límite. Mensaje del proveedor: {1}': "Una sola petició supera el límit de tokens per minut del teu compte de {0}: envia menys material o fes servir un model amb més límit. Missatge del proveïdor: {1}",
+    'Has agotado el límite diario de tu cuenta de {0}. Mensaje del proveedor: {1}': "Has esgotat el límit diari del teu compte de {0}. Missatge del proveïdor: {1}",
+    '{0} sigue limitando las peticiones por minuto tras varios reintentos. Espera un minuto y vuelve a intentarlo. Mensaje del proveedor: {1}': "{0} continua limitant les peticions per minut després de diversos reintents. Espera un minut i torna-ho a provar. Missatge del proveïdor: {1}",
+    'El modelo «{0}» no admite imágenes. Elige uno con visión.': "El model «{0}» no admet imatges. Tria’n un amb visió.",
+    'No hay conexión con {0}.': "No hi ha connexió amb {0}.",
+    '{0} no responde ahora mismo. Inténtalo de nuevo en un momento.': "{0} no respon ara mateix. Torna-ho a provar d’aquí a un moment.",
+    'Falta tu clave de IA. Pulsa el botón «IA», arriba.': "Falta la teva clau d’IA. Prem el botó «IA», a dalt.",
+    'OpenAI no responde ahora mismo.': "OpenAI no respon ara mateix.",
+    'El proveedor ha bloqueado la respuesta ({0}).': "El proveïdor ha bloquejat la resposta ({0}).",
+    'La IA no devolvió una respuesta con el formato esperado. Inténtalo de nuevo.': "La IA no ha retornat una resposta amb el format esperat. Torna-ho a provar.",
+    'Primero pega tu clave.': "Primer enganxa la teva clau.",
+    '{0} modelos disponibles en tu clave; escribe o elige uno.': "{0} models disponibles amb la teva clau; escriu-ne o tria’n un.",
+    'Pega tu clave de IA para continuar': "Enganxa la teva clau d’IA per continuar",
+    'El PowerPoint no tiene diapositivas': "El PowerPoint no té diapositives",
+    'Formato no admitido (usa Word, PDF, PowerPoint, texto, imágenes, audio o vídeo)': "Format no admès (fes servir Word, PDF, PowerPoint, text, imatges, àudio o vídeo)",
+    '«{0}» pesa más de 600 MB: exporta solo el audio (MP3 o WAV) y súbelo en su lugar.': "«{0}» pesa més de 600 MB: exporta només l’àudio (MP3 o WAV) i puja’l en lloc seu.",
+    'No se pudo leer el audio de «{0}». Prueba a exportarlo como MP3 o WAV.': "No s’ha pogut llegir l’àudio de «{0}». Prova d’exportar-lo com a MP3 o WAV.",
+    'Para transcribir necesitas una clave de OpenAI o de Gemini (Claude no transcribe audio). Añádela en el botón «IA».': "Per transcriure necessites una clau d’OpenAI o de Gemini (Claude no transcriu àudio). Afegeix-la al botó «IA».",
+    'actual': "actual",
+    'no aparece en tu clave': "no apareix a la teva clau",
+    'Otro modelo (escribirlo)…': "Un altre model (escriure’l)…",
+    'Escribe el nombre exacto del modelo': "Escriu el nom exacte del model",
+    'Cargando los modelos de tu clave…': "Carregant els models de la teva clau…",
+    '{0} modelos disponibles en tu clave: elígelo en el desplegable.': "{0} models disponibles amb la teva clau: tria’l al desplegable.",
+    'Tu clave no devolvió ningún modelo de texto. Escribe el nombre con «Otro modelo».': "La teva clau no ha retornat cap model de text. Escriu el nom amb «Un altre model»."
+  },
+  eu: {
+    'Inicio': "Hasiera",
+    'Ayuda': "Laguntza",
+    'IA': "AA",
+    'Pasos': "Urratsak",
+    'Atrás': "Atzera",
+    'Siguiente': "Hurrengoa",
+    'Cerrar': "Itxi",
+    'Cancelar': "Utzi",
+    'Idioma': "Hizkuntza",
+    'Volver al inicio': "Hasierara itzuli",
+    'Inteligencia artificial': "Adimen artifiziala",
+    'Proveedor': "Hornitzailea",
+    'Tu clave de API': "Zure API gakoa",
+    'Ver': "Ikusi",
+    'Modelo': "Eredua",
+    'Ver los modelos de mi clave': "Nire gakoaren ereduak ikusi",
+    'f.ia.ayuda': "Gakoa nabigatzaile honetan bakarrik gordetzen da eta zure hornitzaileari bakarrik bidaltzen zaio. Pertsona bakoitzak berea erabiltzen du eta bere erabilera ordaintzen du. Aukeratu eredu merke bat: erabilera honek ez du ahaltsuena behar.",
+    'Esto es lo que saldría hacia tu proveedor de IA': "Hau bidaliko litzateke zure AA hornitzailera",
+    'f.envio.chk': "Lagina berrikusi dut eta baieztatzen dut nire ordenagailutik atera daitekeela.",
+    'Muestra del envío:': "Bidalketaren lagina:",
+    'Realizada entre': "Egileak",
+    'Realizada por': "Egilea",
+    'Cómo funciona': "Nola dabilen",
+    'Dónde va cada cosa': "Non dagoen bakoitza",
+    'Siempre en tu ordenador': "Beti zure ordenagailuan",
+    'Sale hacia tu proveedor de IA': "Zure AA hornitzailera bidaltzen da",
+    'No se pudo cargar la librería {0}. Puede que un bloqueador o la red de tu institución la impida; prueba otra red o desactiva el bloqueador en esta página.': "Ezin izan da {0} liburutegia kargatu. Agian blokeatzaile batek edo zure erakundearen sareak eragozten du; probatu beste sare bat edo desaktibatu blokeatzailea orri honetan.",
+    'Sin conexión: hace falta internet para abrir este tipo de fichero la primera vez.': "Konexiorik gabe: internet behar da fitxategi mota hau lehen aldiz irekitzeko.",
+    'No se pudo guardar en el navegador (¿demasiado material?)': "Ezin izan da nabigatzailean gorde (material gehiegi?)",
+    'No se pudo guardar en el navegador': "Ezin izan da nabigatzailean gorde",
+    '{0} no reconoce tu clave. Revísala en el botón «IA».': "{0}k ez du zure gakoa ezagutzen. Egiaztatu «AA» botoian.",
+    'Tu clave no tiene acceso al modelo «{0}». Elige otro en el botón «IA».': "Zure gakoak ez du «{0}» eredurako sarbiderik. Aukeratu beste bat «AA» botoian.",
+    'Tu cuenta de {0} no tiene saldo. Mensaje del proveedor: {1}': "Zure {0} kontuak ez du saldorik. Hornitzailearen mezua: {1}",
+    'Una sola petición supera el límite de tokens por minuto de tu cuenta de {0}: envía menos material o usa un modelo con más límite. Mensaje del proveedor: {1}': "Eskaera bakar batek zure {0} kontuaren minutuko token-muga gainditzen du: bidali material gutxiago edo erabili muga handiagoa duen eredu bat. Hornitzailearen mezua: {1}",
+    'Has agotado el límite diario de tu cuenta de {0}. Mensaje del proveedor: {1}': "Zure {0} kontuaren eguneko muga agortu duzu. Hornitzailearen mezua: {1}",
+    '{0} sigue limitando las peticiones por minuto tras varios reintentos. Espera un minuto y vuelve a intentarlo. Mensaje del proveedor: {1}': "{0}(e)k minutuko eskaerak mugatzen jarraitzen du hainbat saiakeraren ondoren. Itxaron minutu bat eta saiatu berriro. Hornitzailearen mezua: {1}",
+    'El modelo «{0}» no admite imágenes. Elige uno con visión.': "«{0}» ereduak ez du irudirik onartzen. Aukeratu ikusmena duen bat.",
+    'No hay conexión con {0}.': "Ez dago konexiorik {0}-rekin.",
+    '{0} no responde ahora mismo. Inténtalo de nuevo en un momento.': "{0}k ez du erantzuten oraintxe. Saiatu berriro geroxeago.",
+    'Falta tu clave de IA. Pulsa el botón «IA», arriba.': "Zure AA gakoa falta da. Sakatu goiko «AA» botoia.",
+    'OpenAI no responde ahora mismo.': "OpenAIk ez du erantzuten oraintxe.",
+    'El proveedor ha bloqueado la respuesta ({0}).': "Hornitzaileak erantzuna blokeatu du ({0}).",
+    'La IA no devolvió una respuesta con el formato esperado. Inténtalo de nuevo.': "AAk ez du espero zen formatuko erantzunik itzuli. Saiatu berriro.",
+    'Primero pega tu clave.': "Lehenik itsatsi zure gakoa.",
+    '{0} modelos disponibles en tu clave; escribe o elige uno.': "{0} eredu daude erabilgarri zure gakoarekin; idatzi edo aukeratu bat.",
+    'Pega tu clave de IA para continuar': "Itsatsi zure AA gakoa jarraitzeko",
+    'El PowerPoint no tiene diapositivas': "PowerPointak ez du diapositibarik",
+    'Formato no admitido (usa Word, PDF, PowerPoint, texto, imágenes, audio o vídeo)': "Formatu onartezina (erabili Word, PDF, PowerPoint, testua, irudiak, audioa edo bideoa)",
+    '«{0}» pesa más de 600 MB: exporta solo el audio (MP3 o WAV) y súbelo en su lugar.': "«{0}»k 600 MB baino gehiago ditu: esportatu audioa bakarrik (MP3 edo WAV) eta igo hori.",
+    'No se pudo leer el audio de «{0}». Prueba a exportarlo como MP3 o WAV.': "Ezin izan da «{0}»ren audioa irakurri. Saiatu MP3 edo WAV gisa esportatzen.",
+    'Para transcribir necesitas una clave de OpenAI o de Gemini (Claude no transcribe audio). Añádela en el botón «IA».': "Transkribatzeko OpenAI edo Gemini gako bat behar duzu (Claudek ez du audiorik transkribatzen). Gehitu «AA» botoian.",
+    'actual': "oraingoa",
+    'no aparece en tu clave': "ez dago zure gakoan",
+    'Otro modelo (escribirlo)…': "Beste eredu bat (idatzi)…",
+    'Escribe el nombre exacto del modelo': "Idatzi ereduaren izen zehatza",
+    'Cargando los modelos de tu clave…': "Zure gakoaren ereduak kargatzen…",
+    '{0} modelos disponibles en tu clave: elígelo en el desplegable.': "{0} eredu daude zure gakoarekin: aukeratu zabaltzen den zerrendan.",
+    'Tu clave no devolvió ningún modelo de texto. Escribe el nombre con «Otro modelo».': "Zure gakoak ez du testu-eredurik itzuli. Idatzi izena «Beste eredu bat» aukerarekin."
+  },
+  gl: {
+    'Inicio': "Inicio",
+    'Ayuda': "Axuda",
+    'IA': "IA",
+    'Pasos': "Pasos",
+    'Atrás': "Atrás",
+    'Siguiente': "Seguinte",
+    'Cerrar': "Pechar",
+    'Cancelar': "Cancelar",
+    'Idioma': "Idioma",
+    'Volver al inicio': "Volver ao inicio",
+    'Inteligencia artificial': "Intelixencia artificial",
+    'Proveedor': "Provedor",
+    'Tu clave de API': "A túa clave de API",
+    'Ver': "Ver",
+    'Modelo': "Modelo",
+    'Ver los modelos de mi clave': "Ver os modelos da miña clave",
+    'f.ia.ayuda': "A clave gárdase só neste navegador e envíase unicamente ao teu provedor. Cada persoa usa a súa e paga o seu uso. Escolle un modelo económico: este uso non precisa o máis potente.",
+    'Esto es lo que saldría hacia tu proveedor de IA': "Isto é o que sairía cara ao teu provedor de IA",
+    'f.envio.chk': "Revisei a mostra e confirmo que pode saír do meu ordenador.",
+    'Muestra del envío:': "Mostra do envío:",
+    'Realizada entre': "Realizada por",
+    'Realizada por': "Realizada por",
+    'Cómo funciona': "Como funciona",
+    'Dónde va cada cosa': "Onde vai cada cousa",
+    'Siempre en tu ordenador': "Sempre no teu ordenador",
+    'Sale hacia tu proveedor de IA': "Sae cara ao teu provedor de IA",
+    'No se pudo cargar la librería {0}. Puede que un bloqueador o la red de tu institución la impida; prueba otra red o desactiva el bloqueador en esta página.': "Non se puido cargar a biblioteca {0}. Quizais un bloqueador ou a rede da túa institución o impida; proba outra rede ou desactiva o bloqueador nesta páxina.",
+    'Sin conexión: hace falta internet para abrir este tipo de fichero la primera vez.': "Sen conexión: cómpre internet para abrir este tipo de ficheiro a primeira vez.",
+    'No se pudo guardar en el navegador (¿demasiado material?)': "Non se puido gardar no navegador (demasiado material?)",
+    'No se pudo guardar en el navegador': "Non se puido gardar no navegador",
+    '{0} no reconoce tu clave. Revísala en el botón «IA».': "{0} non recoñece a túa clave. Revísaa no botón «IA».",
+    'Tu clave no tiene acceso al modelo «{0}». Elige otro en el botón «IA».': "A túa clave non ten acceso ao modelo «{0}». Escolle outro no botón «IA».",
+    'Tu cuenta de {0} no tiene saldo. Mensaje del proveedor: {1}': "A túa conta de {0} non ten saldo. Mensaxe do provedor: {1}",
+    'Una sola petición supera el límite de tokens por minuto de tu cuenta de {0}: envía menos material o usa un modelo con más límite. Mensaje del proveedor: {1}': "Unha soa petición supera o límite de tokens por minuto da túa conta de {0}: envía menos material ou usa un modelo con máis límite. Mensaxe do provedor: {1}",
+    'Has agotado el límite diario de tu cuenta de {0}. Mensaje del proveedor: {1}': "Esgotaches o límite diario da túa conta de {0}. Mensaxe do provedor: {1}",
+    '{0} sigue limitando las peticiones por minuto tras varios reintentos. Espera un minuto y vuelve a intentarlo. Mensaje del proveedor: {1}': "{0} segue limitando as peticións por minuto despois de varios reintentos. Agarda un minuto e volve intentalo. Mensaxe do provedor: {1}",
+    'El modelo «{0}» no admite imágenes. Elige uno con visión.': "O modelo «{0}» non admite imaxes. Escolle un con visión.",
+    'No hay conexión con {0}.': "Non hai conexión con {0}.",
+    '{0} no responde ahora mismo. Inténtalo de nuevo en un momento.': "{0} non responde agora mesmo. Ténteo de novo nun momento.",
+    'Falta tu clave de IA. Pulsa el botón «IA», arriba.': "Falta a túa clave de IA. Preme o botón «IA», arriba.",
+    'OpenAI no responde ahora mismo.': "OpenAI non responde agora mesmo.",
+    'El proveedor ha bloqueado la respuesta ({0}).': "O provedor bloqueou a resposta ({0}).",
+    'La IA no devolvió una respuesta con el formato esperado. Inténtalo de nuevo.': "A IA non devolveu unha resposta co formato esperado. Ténteo de novo.",
+    'Primero pega tu clave.': "Primeiro pega a túa clave.",
+    '{0} modelos disponibles en tu clave; escribe o elige uno.': "{0} modelos dispoñibles na túa clave; escribe ou escolle un.",
+    'Pega tu clave de IA para continuar': "Pega a túa clave de IA para continuar",
+    'El PowerPoint no tiene diapositivas': "O PowerPoint non ten diapositivas",
+    'Formato no admitido (usa Word, PDF, PowerPoint, texto, imágenes, audio o vídeo)': "Formato non admitido (usa Word, PDF, PowerPoint, texto, imaxes, audio ou vídeo)",
+    '«{0}» pesa más de 600 MB: exporta solo el audio (MP3 o WAV) y súbelo en su lugar.': "«{0}» pesa máis de 600 MB: exporta só o audio (MP3 ou WAV) e súbeo no seu lugar.",
+    'No se pudo leer el audio de «{0}». Prueba a exportarlo como MP3 o WAV.': "Non se puido ler o audio de «{0}». Proba a exportalo como MP3 ou WAV.",
+    'Para transcribir necesitas una clave de OpenAI o de Gemini (Claude no transcribe audio). Añádela en el botón «IA».': "Para transcribir precisas unha clave de OpenAI ou de Gemini (Claude non transcribe audio). Engádea no botón «IA».",
+    'actual': "actual",
+    'no aparece en tu clave': "non aparece na túa clave",
+    'Otro modelo (escribirlo)…': "Outro modelo (escribilo)…",
+    'Escribe el nombre exacto del modelo': "Escribe o nome exacto do modelo",
+    'Cargando los modelos de tu clave…': "Cargando os modelos da túa clave…",
+    '{0} modelos disponibles en tu clave: elígelo en el desplegable.': "{0} modelos dispoñibles na túa clave: escólleo no despregable.",
+    'Tu clave no devolvió ningún modelo de texto. Escribe el nombre con «Otro modelo».': "A túa clave non devolveu ningún modelo de texto. Escribe o nome con «Outro modelo»."
+  }
+};
+
+const _dict = l => ({...(I18N_BASE[l] || {}), ...((typeof I18N !== 'undefined' && I18N && I18N[l]) || {})});
+const D = () => _D || (_D = _dict(LANG));
+/* t(clave, ...args): traduce y rellena {0}, {1}…  Si falta la traducción devuelve el español (la clave o I18N.es[clave]): nunca texto vacío. */
+function t(k, ...a) {
+  let s = D()[k];
+  if (s === undefined && typeof I18N !== 'undefined' && I18N && I18N.es) s = I18N.es[k];
+  if (s === undefined) s = k;
+  return a.length ? String(s).replace(/\{(\d+)\}/g, (m, i) => a[+i] ?? m) : String(s);
+}
+function applyI18n(root = document) {
+  document.documentElement.lang = LANG;
+  root.querySelectorAll('[data-i18n]').forEach(el => {
+    if (el._es === undefined) el._es = el.innerHTML;                       // el español original, tal como está en el HTML
+    const v = LANG === 'es' ? undefined : D()[el.dataset.i18n];
+    el.innerHTML = v !== undefined ? v : el._es;
+  });
+  root.querySelectorAll('[data-i18n-attr]').forEach(el => {
+    el._esA = el._esA || {};
+    el.dataset.i18nAttr.split(';').forEach(par => {
+      const [at, k] = par.split(':').map(x => x.trim()); if (!at || !k) return;
+      if (!(at in el._esA)) el._esA[at] = el.getAttribute(at) ?? '';
+      const v = LANG === 'es' ? undefined : D()[k]; el.setAttribute(at, v !== undefined ? v : el._esA[at]);
+    });
+  });
+  if (applyI18n._tit === undefined) applyI18n._tit = document.title;
+  const tit = LANG === 'es' ? undefined : D()['title']; document.title = tit !== undefined ? tit : applyI18n._tit;
+}
+function setLang(l) {
+  if (!langsOn().includes(l)) l = langsOn()[0];
+  LANG = l; _D = null; try { localStorage.setItem(APP + '_lang', l); } catch {}
+  applyI18n(); const s = $('selLang'); if (s) s.value = l;
+  window.dispatchEvent(new CustomEvent('langchange', {detail: l}));
+}
+/* llamada UNA vez desde iniciaUI(). Orden de preferencia: ?lang=xx en la URL (para compartir enlaces) → elección guardada → español. */
+function initI18n() {
+  let l = 'es'; try { l = localStorage.getItem(APP + '_lang') || 'es'; } catch {}
+  const q = new URLSearchParams(location.search).get('lang'); if (q) l = q;
+  LANG = langsOn().includes(l) ? l : 'es'; _D = null;
+  const sel = $('selLang');
+  if (sel) { sel.innerHTML = langsOn().map(x => `<option value="${x}">${LANGS[x]}</option>`).join(''); sel.value = LANG; sel.onchange = () => setLang(sel.value); }
+  if (langsOn().length < 2 && $('langBox')) $('langBox').remove();
+  applyI18n();
+}
+/* Para las pruebas: claves del HTML, pasos, botones y glosario que no tienen traducción en algún idioma activo ([] = completo). */
+function i18nFaltan() {
+  const keys = new Set(), lit = [];
+  document.querySelectorAll('[data-i18n]').forEach(el => keys.add(el.dataset.i18n));
+  document.querySelectorAll('[data-i18n-attr]').forEach(el => el.dataset.i18nAttr.split(';').forEach(p => { const k = (p.split(':')[1] || '').trim(); if (k) keys.add(k); }));
+  if (typeof STEPS !== 'undefined') lit.push(...STEPS);
+  if (typeof NAV !== 'undefined') NAV.forEach(n => lit.push(n[0], n[1]));
+  if (typeof GLOS !== 'undefined') GLOS.forEach(g => lit.push(g[0], g[1]));
+  if (typeof HUBS !== 'undefined') lit.push(...HUBS);
+  const out = [];
+  langsOn().filter(l => l !== 'es').forEach(l => { const d = _dict(l); [...keys, ...lit.filter(Boolean)].forEach(k => { if (d[k] === undefined) out.push(l + ': ' + String(k).slice(0, 60)); }); });
+  return out;
+}
+
+/* ── salidas: Word, ZIP y CSV SIN LIBRERÍAS EXTERNAS ─────────────────────────────────────────────────────────
+   Antes se cargaban docx y JSZip desde cdnjs al pulsar «Descargar»: si la URL de cdnjs cambiaba, si había un
+   bloqueador, un proxy de la universidad o no había red, salía «No se pudo cargar una librería: ¿hay conexión?».
+   Ahora el .docx y el .zip se escriben aquí mismo (Office Open XML + ZIP), funcionan sin conexión, con file:// y
+   con cualquier CSP. No toques esto para volver a usar window.docx: si una app necesita algo que wordDeMarkdown
+   no hace, amplía este escritor (párrafos, tablas, estilos), no añadas una dependencia de red. */
+
+/* ZIP: crc32 + cabeceras locales y directorio central. Comprime con deflate-raw si el navegador lo permite
+   (CompressionStream); si no, guarda sin comprimir (método 0), que Word y cualquier descompresor leen igual. */
+const _CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = b => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = _CRC[(c ^ b[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+async function _bytes(c) {
+  if (c instanceof Uint8Array) return c;
+  if (c instanceof ArrayBuffer) return new Uint8Array(c);
+  if (ArrayBuffer.isView(c)) return new Uint8Array(c.buffer, c.byteOffset, c.byteLength);
+  if (c instanceof Blob) return new Uint8Array(await c.arrayBuffer());
+  return new TextEncoder().encode(String(c ?? ''));
+}
+async function _deflate(b) {
+  if (typeof CompressionStream !== 'function' || b.length < 200) return null;
+  try { return new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer()); } catch { return null; }
+}
+async function zipBytes(ficheros, {comprimir = true} = {}) {
+  const d = new Date(), tm = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1), dt = ((Math.max(d.getFullYear(), 1980) - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+  const loc = [], cen = []; let off = 0;
+  for (const [nombre, cont] of Object.entries(ficheros)) {
+    const nm = new TextEncoder().encode(nombre), raw = await _bytes(cont), crc = crc32(raw);
+    const def = comprimir ? await _deflate(raw) : null, usa = def && def.length < raw.length, dat = usa ? def : raw, met = usa ? 8 : 0;
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, met, true); h.setUint16(10, tm, true); h.setUint16(12, dt, true);
+    h.setUint32(14, crc, true); h.setUint32(18, dat.length, true); h.setUint32(22, raw.length, true); h.setUint16(26, nm.length, true); h.setUint16(28, 0, true);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(10, met, true); c.setUint16(12, tm, true); c.setUint16(14, dt, true);
+    c.setUint32(16, crc, true); c.setUint32(20, dat.length, true); c.setUint32(24, raw.length, true); c.setUint16(28, nm.length, true); c.setUint32(42, off, true);
+    loc.push(new Uint8Array(h.buffer), nm, dat); cen.push(new Uint8Array(c.buffer), nm);
+    off += 30 + nm.length + dat.length;
+  }
+  const tamCen = cen.reduce((s, x) => s + x.length, 0), n = Object.keys(ficheros).length, e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, n, true); e.setUint16(10, n, true); e.setUint32(12, tamCen, true); e.setUint32(16, off, true);
+  return new Blob([...loc, ...cen, new Uint8Array(e.buffer)]);
+}
+/* zipDe({'nombre.ext': Blob|string|Uint8Array|ArrayBuffer, …}) → Blob .zip  (misma firma que la versión con JSZip) */
+async function zipDe(ficheros) { const b = await zipBytes(ficheros); return new Blob([b], {type: 'application/zip'}); }
+
+/* Word (.docx) escrito a mano: Office Open XML mínimo, válido para Word, LibreOffice, Pages y Google Docs. */
+const _x = s => String(s ?? '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+/* un «run» de texto: {text, b, i, col, s (medios puntos; null = el del estilo), font (null = el del estilo)} */
+function wRun({text = '', b, i, col, s = 22, font = 'Arial'} = {}) {
+  const pr = `<w:rPr>${font ? `<w:rFonts w:ascii="${font}" w:hAnsi="${font}" w:cs="${font}"/>` : ''}${b ? '<w:b/>' : ''}${i ? '<w:i/>' : ''}${col ? `<w:color w:val="${col}"/>` : ''}${s ? `<w:sz w:val="${s}"/><w:szCs w:val="${s}"/>` : ''}</w:rPr>`;   // s/font = null → los del estilo
+  return String(text).split('\n').map((l, k) => (k ? '<w:br/>' : '') + `<w:t xml:space="preserve">${_x(l)}</w:t>`).map(t => `<w:r>${pr}${t}</w:r>`).join('');
+}
+/* **negrita**, *cursiva* y `código` en línea → runs */
+function wInline(tx, base = {}) {   // base.b pone todo en negrita (cabeceras de tabla)
+  return String(tx).split(/(\*\*[^*]+\*\*|\*[^*\s][^*]*\*|`[^`]+`)/).filter(Boolean).map(p =>
+    p.startsWith('**') ? wRun({...base, text: p.slice(2, -2), b: true}) :
+    p.startsWith('`') ? wRun({...base, text: p.slice(1, -1), font: 'Consolas'}) :
+    /^\*[^*\s]/.test(p) && p.endsWith('*') && p.length > 2 ? wRun({...base, text: p.slice(1, -1), i: true}) :
+    wRun({...base, text: p})).join('');
+}
+/* un párrafo: o = {h (1-3 → Título 1-3), c (centrado), after (twips), ind (sangría, twips), plain, s, b, i, col} */
+function wPara(tx, o = {}) {
+  const ppr = (o.h ? `<w:pStyle w:val="Heading${o.h}"/>` : '') + `<w:spacing w:after="${o.after ?? 110}"/>` + (o.ind ? `<w:ind w:left="${o.ind}" w:hanging="${o.hang ?? 0}"/>` : '') + (o.c ? '<w:jc w:val="center"/>' : '');
+  const s = o.h ? null : o.s;   // los títulos toman tamaño y color de su estilo (Heading1-3)
+  const runs = o.plain ? wRun({text: tx, s, b: o.b, i: o.i, col: o.col}) : wInline(tx, {s, i: o.i, col: o.col});
+  return `<w:p><w:pPr>${ppr}</w:pPr>${runs}</w:p>`;
+}
+/* tabla a partir de filas de celdas (la primera, cabecera en negrita) */
+function wTabla(filas) {
+  const nc = Math.max(...filas.map(f => f.length)), w = Math.floor(9000 / nc), bd = '<w:top w:val="single" w:sz="4" w:color="BFC9D4"/><w:left w:val="single" w:sz="4" w:color="BFC9D4"/><w:bottom w:val="single" w:sz="4" w:color="BFC9D4"/><w:right w:val="single" w:sz="4" w:color="BFC9D4"/><w:insideH w:val="single" w:sz="4" w:color="BFC9D4"/><w:insideV w:val="single" w:sz="4" w:color="BFC9D4"/>';
+  const fila = (f, cab) => '<w:tr>' + Array.from({length: nc}, (_, j) => `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${cab ? '<w:shd w:val="clear" w:color="auto" w:fill="EEF2F6"/>' : ''}</w:tcPr><w:p><w:pPr><w:spacing w:after="40"/></w:pPr>${wInline(f[j] ?? '', {s: 20, b: cab})}</w:p></w:tc>`).join('') + '</w:tr>';
+  return `<w:tbl><w:tblPr><w:tblW w:w="${w * nc}" w:type="dxa"/><w:tblBorders>${bd}</w:tblBorders><w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${('<w:gridCol w:w="' + w + '"/>').repeat(nc)}</w:tblGrid>${filas.map((f, k) => fila(f, k === 0)).join('')}</w:tbl><w:p><w:pPr><w:spacing w:after="60"/></w:pPr></w:p>`;
+}
+/* wordDeXml(cuerpoXml, {creador, titulo}) → Blob .docx   (para apps que montan su propio cuerpo con wPara/wTabla) */
+async function wordDeXml(cuerpo, {creador = '', titulo = ''} = {}) {
+  const W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+  const hs = [[1, 32, '0F2237'], [2, 26, '0F2237'], [3, 23, '33475B']].map(([n, s, col]) => `<w:style w:type="paragraph" w:styleId="Heading${n}"><w:name w:val="heading ${n}"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:uiPriority w:val="9"/><w:qFormat/><w:pPr><w:keepNext/><w:spacing w:before="${n === 1 ? 280 : 200}" w:after="100"/><w:outlineLvl w:val="${n - 1}"/></w:pPr><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/><w:b/><w:color w:val="${col}"/><w:sz w:val="${s}"/><w:szCs w:val="${s}"/></w:rPr></w:style>`).join('');
+  const lang = typeof LANG === 'string' ? ({es: 'es-ES', ca: 'ca-ES', eu: 'eu-ES', gl: 'gl-ES', en: 'en-GB', pt: 'pt-PT'}[LANG] || 'es-ES') : 'es-ES';
+  const ahora = new Date().toISOString().replace(/\.\d+Z$/, 'Z');
+  return new Blob([await zipBytes({
+    '[Content_Types].xml': '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>',
+    '_rels/.rels': '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>',
+    'docProps/core.xml': `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>${_x(titulo)}</dc:title><dc:creator>${_x(creador)}</dc:creator><dcterms:created xsi:type="dcterms:W3CDTF">${ahora}</dcterms:created><dcterms:modified xsi:type="dcterms:W3CDTF">${ahora}</dcterms:modified></cp:coreProperties>`,
+    'word/_rels/document.xml.rels': '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>',
+    'word/styles.xml': `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles ${W}><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/><w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="${lang}"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="110" w:line="276" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>${hs}</w:styles>`,
+    'word/document.xml': `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${W}><w:body>${cuerpo}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1418" w:right="1418" w:bottom="1418" w:left="1418" w:header="709" w:footer="709" w:gutter="0"/></w:sectPr></w:body></w:document>`
+  })], {type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+}
+/* wordDeMarkdown(md, {titulo, subtitulo, pie, kicker}) → Blob .docx
+   Convierte #/##/### encabezados, listas, tablas Markdown (| a | b |), **negritas**, *cursivas* y `código`. */
+async function wordDeMarkdown(md, {titulo = '', subtitulo = '', pie = '', kicker = ''} = {}) {
+  const k = [];
+  if (kicker) k.push(wPara(String(kicker).toUpperCase(), {c: true, b: true, col: 'E4572E', s: 20, plain: true}));
+  if (titulo) k.push(wPara(titulo, {c: true, b: true, s: 32, plain: true}));
+  if (subtitulo) k.push(wPara(subtitulo, {c: true, col: '5D7691', s: 20, after: 260, plain: true}));
+  const lineas = String(md ?? '').replace(/\r\n?/g, '\n').split('\n'); let tabla = [];
+  const cierraTabla = () => { if (tabla.length) { k.push(wTabla(tabla)); tabla = []; } };
+  for (const l of lineas) {
+    const t = l.trimEnd(); let m;
+    if (/^\s*\|.*\|\s*$/.test(t)) { if (!/^\s*\|[\s:|-]+\|\s*$/.test(t)) tabla.push(t.trim().slice(1, -1).split('|').map(c => c.trim())); continue; }
+    cierraTabla(); if (!t.trim() || /^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(t)) continue;
+    if (m = t.match(/^(#{1,6})\s+(.*)/)) k.push(wPara(m[2], {h: Math.min(m[1].length, 3)}));
+    else if (m = t.match(/^(\s*)[-*•]\s+(.*)/)) k.push(wPara('•\t' + m[2], {ind: 360 + Math.min(m[1].length, 8) * 90, hang: 240, after: 60}));
+    else if (m = t.match(/^(\s*)(\d+[.)])\s+(.*)/)) k.push(wPara(m[2] + '\t' + m[3], {ind: 400 + Math.min(m[1].length, 8) * 90, hang: 320, after: 60}));
+    else if (m = t.match(/^>\s?(.*)/)) k.push(wPara(m[1], {ind: 360, i: true, col: '5D7691'}));
+    else k.push(wPara(t));
+  }
+  cierraTabla();
+  if (pie) k.push(wPara(pie, {i: true, s: 16, col: '8899AA', plain: true}));
+  const app = typeof APP_NAME === 'string' ? APP_NAME : (typeof APP === 'string' ? APP : '');
+  return wordDeXml(k.join(''), {creador: app, titulo: titulo || app});
+}
+/* csv con BOM, separador «;» (Excel en español) y comillas escapadas */
+const csvq = v => { const s = String(v ?? ''); return /[";\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+const csvDe = (cab, filas) => '\ufeff' + [cab, ...filas].map(f => f.map(csvq).join(';')).join('\r\n');
+
+const I18N = {"en":{"title":"ChemMathIA · Adaptive practice for QUIMICA BASICA","hero.eyebrow":"QUIMICA BASICA · Universidad Autónoma de Santo Domingo","hero.h1":"Practise what you <em>need most</em>, when you need it","hero.lede":"An initial diagnostic and a practice route that adapts to you, learning outcome by learning outcome. You always see why each question comes up. It works without a key and offline.","p.empezar":"Start practising","Profesorado":"Teaching staff","p.j1b":"Diagnostic","p.j1s":"One question per learning outcome to find out where you start from.","p.j2b":"Adaptive practice","p.j2s":"Each answer recalculates your route. You always see why each question comes up.","p.j3b":"Your progress","p.j3s":"Mastery per learning outcome, forgetting included.","p.zl":"<li>The questions, your answers and your progress, stored in this browser</li><li>Practice works without a key and offline</li><li>Your AI key, if you use one</li>","p.zn":"<li>Only if you ask for an extended explanation: the question and the option you chose, with no data about you</li><li>Before the first send you see what goes out</li>","p.paso1":"Step 1 of 3","Diagnóstico":"Diagnostic","p.diag.lede":"One question from each learning outcome. It does not count towards your mark: it makes practice start where you need it most.","p.paso2":"Step 2 of 3","Práctica":"Practice","p.prac.lede":"Answer, check and read the explanation. The next question is chosen from your answers.","p.paso3":"Step 3 of 3","Progreso":"Progress","p.prog.lede":"Your estimated mastery of each learning outcome. It drops over time if you do not practise: that is forgetting, and reviewing brings it back.","Tus datos":"Your data","p.cons":"I have read the study information sheet and consent to handing in this file.","p.exportar":"Export my progress (anonymous)","Empezar de cero":"Start from scratch","Sección":"Section","p.prof.lede":"Item analytics from the files that students hand in voluntarily, and export of the question bank. The proposals are indicative: you decide the changes and they are published as a new version.","Banco de preguntas":"Question bank","Analítica de ítems":"Item analytics","p.imp":"Files exported by students (JSON)","f.pie":"Support tool: the questions were proposed by an AI and reviewed by the teaching staff. Your answers are stored only in this browser.","s.enviar":"Send","Empezar a practicar":"Start practising","Funciona sin clave y sin conexión.":"Works without a key and offline.","Siguiente: práctica":"Next: practice","Responde una pregunta de cada resultado de aprendizaje.":"Answer one question from each learning outcome.","Siguiente: progreso":"Next: progress","La ruta se recalcula tras cada respuesta.":"The route is recalculated after each answer.","Exporta tu progreso si tu profesorado te lo pide.":"Export your progress if your teaching staff ask you to.","¿Cómo se elige la siguiente pregunta?":"How is the next question chosen?","Primero, una pregunta de cada resultado de aprendizaje (diagnóstico). Después, las preguntas que fallaste vuelven a salir al cabo de unas cuantas (práctica de recuperación espaciada), y el resto se dedica al resultado de aprendizaje con menos dominio en relación con su peso en la evaluación, alternando entre resultados (intercalado). Dentro de cada uno se elige la pregunta con la que tienes alrededor de un 70 % de probabilidad de acertar.":"First, one question from each learning outcome (diagnostic). Then the questions you got wrong come back a few questions later (spaced retrieval practice), and the rest goes to the learning outcome with the least mastery relative to its weight in the assessment, alternating between outcomes (interleaving). Within each one, the question you have about a 70 % chance of getting right is chosen.","¿Qué es el dominio?":"What is mastery?","Una estimación (modelo de Elo) de la probabilidad de que aciertes una pregunta de dificultad media de ese resultado de aprendizaje. Baja poco a poco si pasan días sin practicar. Es orientativa: no es una nota.":"An estimate (Elo model) of the probability that you answer a medium-difficulty question of that learning outcome correctly. It drops slowly if days go by without practice. It is indicative: it is not a mark.","Evidencia en la que se basa":"Evidence it is based on","Práctica de recuperación: Roediger y Karpicke (2006), Psychological Science, doi:10.1111/j.1467-9280.2006.01693.x. Espaciado: Cepeda et al. (2006), Psychological Bulletin, doi:10.1037/0033-2909.132.3.354. Intercalado: Rohrer y Taylor (2007), Instructional Science, doi:10.1007/s11251-007-9015-8.":"Retrieval practice: Roediger and Karpicke (2006), Psychological Science, doi:10.1111/j.1467-9280.2006.01693.x. Spacing: Cepeda et al. (2006), Psychological Bulletin, doi:10.1037/0033-2909.132.3.354. Interleaving: Rohrer and Taylor (2007), Instructional Science, doi:10.1007/s11251-007-9015-8.","Privacidad":"Privacy","Tus respuestas se guardan solo en este navegador. Si exportas tu progreso, el fichero lleva un seudónimo aleatorio y no incluye tu nombre ni texto libre. Solo sale algo hacia un proveedor de IA si pides una explicación ampliada.":"Your answers are stored only in this browser. If you export your progress, the file carries a random pseudonym and does not include your name or free text. Something is sent to an AI provider only if you ask for an extended explanation.","Las preguntas":"The questions","Las ha propuesto una IA a partir de la Guía Docente y las ha revisado el profesorado. Si ves un error, díselo: se corrige en una versión nueva.":"They were proposed by an AI from the course guide and reviewed by the teaching staff. If you spot an error, tell them: it is fixed in a new version.","Las preguntas de esta asignatura están en {0}.":"The questions of this course are in {0}.","Asignatura y preguntas ficticias, solo para la demostración.":"Fictitious course and questions, for demonstration only.","{0} resultados de aprendizaje · {1} preguntas.":"{0} learning outcomes · {1} questions.","Llevas {0} respuestas guardadas en este navegador.":"You have {0} answers saved in this browser.","Diagnóstico: primera pregunta de {0}.":"Diagnostic: first question of {0}.","Repaso: fallaste esta pregunta hace unas cuantas. Recuperarla de memoria afianza lo aprendido.":"Review: you got this question wrong a few questions ago. Retrieving it from memory consolidates learning.","{0} es donde tu dominio es más bajo ({1}) en relación con su peso en la evaluación ({2} %).":"{0} is where your mastery is lowest ({1}) relative to its weight in the assessment ({2} %).","Intercalado: alternar resultados de aprendizaje ayuda a distinguir cuándo se aplica cada cosa.":"Interleaving: alternating learning outcomes helps you tell when each thing applies.","Dominas todo lo practicado: repasas {0} para no olvidarlo.":"You have mastered everything practised: you review {0} so as not to forget it.","No hay preguntas en este currículo.":"There are no questions in this curriculum.","Por qué te toca esta":"Why this one","¡Correcto!":"Correct!","No es correcta. La respuesta es: {0}":"Not correct. The answer is: {0}","Explicación ampliada generada por IA: puede contener errores; la explicación de arriba es la del profesorado.":"Extended explanation generated by AI: it may contain errors; the explanation above is the teaching staff's.","Siguiente pregunta":"Next question","Explícamelo con IA":"Explain it with AI","Comprobar":"Check","Elige una opción":"Choose an option","Pidiendo la explicación…":"Requesting the explanation…","Se enviarán unos {0} caracteres a {1}. No incluyen datos tuyos: solo la pregunta y la opción elegida.":"About {0} characters will be sent to {1}. They include no data about you: only the question and the chosen option.","Pregunta {0} de {1}":"Question {0} of {1}","Diagnóstico completado.":"Diagnostic completed.","Tu práctica empezará por lo que más lo necesita.":"Your practice will start with what needs it most.","Ir a la práctica":"Go to practice","{0} respuestas":"{0} answers","Resultado de aprendizaje":"Learning outcome","Peso":"Weight","Dominio":"Mastery","Respuestas":"Answers","Aciertos":"Correct","Aún no has respondido ninguna pregunta.":"You have not answered any questions yet.","Esta asignatura participa en un estudio. Entregar tu fichero es voluntario: lleva un seudónimo aleatorio ({0}), tus respuestas y sus fechas; no lleva tu nombre ni texto libre.":"This course takes part in a study. Handing in your file is voluntary: it carries a random pseudonym ({0}), your answers and their dates; it does not carry your name or free text.","El fichero lleva un seudónimo aleatorio ({0}), tus respuestas y sus fechas; no lleva tu nombre. Entrégalo solo si tu profesorado te lo pide.":"The file carries a random pseudonym ({0}), your answers and their dates; it does not carry your name. Hand it in only if your teaching staff ask you to.","Marca el consentimiento para exportar":"Tick the consent box to export","¿Borrar todas tus respuestas de este navegador?":"Delete all your answers from this browser?","{0} preguntas en {1} resultados de aprendizaje.":"{0} questions in {1} learning outcomes.","Carga los ficheros para ver la analítica. Con menos de 10 respuestas por pregunta, los indicadores no son fiables.":"Load the files to see the analytics. With fewer than 10 answers per question, the indicators are not reliable.","{0} ficheros cargados.":"{0} files loaded.","Pregunta":"Question","Discriminación":"Discrimination","Propuestas":"Proposals","pregunta":"question","aciertos":"correct","discriminacion":"discrimination","propuestas":"proposals","Ningún fichero tenía el formato esperado":"No file had the expected format","enunciado":"stem","opciones":"options","correcta":"correct","explicacion":"explanation","Casi todo el mundo acierta: quizá es demasiado fácil.":"Almost everyone gets it right: it may be too easy.","Menos del 30 % acierta: revisa el enunciado o la clave.":"Fewer than 30 % get it right: check the stem or the key.","Discrimina poco: la aciertan igual quienes van bien y quienes van mal.":"It discriminates poorly: those doing well and those doing badly get it right equally.","Hay opciones que nadie elige: sustitúyelas por errores frecuentes.":"Some options are never chosen: replace them with common mistakes.","bloom.recordar":"remember","bloom.comprender":"understand","bloom.aplicar":"apply","bloom.analizar":"analyse","bloom.evaluar":"evaluate","bloom.crear":"create","fa.idea":"A partir de las deficiencias matemáticas que presentan los estudiantes para avanzar en la asignatura de Química Básica 014"},"pt":{"title":"ChemMathIA · Prática adaptativa de QUIMICA BASICA","hero.eyebrow":"QUIMICA BASICA · Universidad Autónoma de Santo Domingo","hero.h1":"Pratique o que mais <em>precisa</em>, quando precisa","hero.lede":"Um diagnóstico inicial e um percurso de prática que se adapta a si, resultado de aprendizagem a resultado de aprendizagem. Vê sempre porque lhe calha cada pergunta. Funciona sem chave e sem ligação.","p.empezar":"Começar a praticar","Profesorado":"Docentes","p.j1b":"Diagnóstico","p.j1s":"Uma pergunta por resultado de aprendizagem para saber de onde parte.","p.j2b":"Prática adaptativa","p.j2s":"Cada resposta recalcula o seu percurso. Vê sempre porque lhe calha cada pergunta.","p.j3b":"O seu progresso","p.j3s":"Domínio por resultado de aprendizagem, com o esquecimento incluído.","p.zl":"<li>As perguntas, as suas respostas e o seu progresso, guardados neste navegador</li><li>A prática funciona sem chave e sem ligação</li><li>A sua chave de IA, se a usar</li>","p.zn":"<li>Apenas se pedir uma explicação alargada: a pergunta e a opção que escolheu, sem dados seus</li><li>Antes do primeiro envio vê o que sai</li>","p.paso1":"Passo 1 de 3","Diagnóstico":"Diagnóstico","p.diag.lede":"Uma pergunta de cada resultado de aprendizagem. Não conta para a nota: serve para que a prática comece onde mais precisa.","p.paso2":"Passo 2 de 3","Práctica":"Prática","p.prac.lede":"Responda, verifique e leia a explicação. A pergunta seguinte é escolhida com base nas suas respostas.","p.paso3":"Passo 3 de 3","Progreso":"Progresso","p.prog.lede":"O seu domínio estimado em cada resultado de aprendizagem. Desce com o tempo se não praticar: é o esquecimento, e recupera-se revendo.","Tus datos":"Os seus dados","p.cons":"Li a folha informativa do estudo e dou o meu consentimento para entregar este ficheiro.","p.exportar":"Exportar o meu progresso (anónimo)","Empezar de cero":"Começar do zero","Sección":"Secção","p.prof.lede":"Análise de itens a partir dos ficheiros que os estudantes lhe entreguem voluntariamente, e exportação do banco de perguntas. As propostas são orientativas: as alterações decide-as o docente e publicam-se como versão nova.","Banco de preguntas":"Banco de perguntas","Analítica de ítems":"Análise de itens","p.imp":"Ficheiros exportados pelos estudantes (JSON)","f.pie":"Ferramenta de apoio: as perguntas foram propostas por uma IA e revistas pelos docentes. As suas respostas guardam-se apenas neste navegador.","s.enviar":"Enviar","Empezar a practicar":"Começar a praticar","Funciona sin clave y sin conexión.":"Funciona sem chave e sem ligação.","Siguiente: práctica":"Seguinte: prática","Responde una pregunta de cada resultado de aprendizaje.":"Responda a uma pergunta de cada resultado de aprendizagem.","Siguiente: progreso":"Seguinte: progresso","La ruta se recalcula tras cada respuesta.":"O percurso é recalculado após cada resposta.","Exporta tu progreso si tu profesorado te lo pide.":"Exporte o seu progresso se os seus docentes o pedirem.","¿Cómo se elige la siguiente pregunta?":"Como se escolhe a pergunta seguinte?","Primero, una pregunta de cada resultado de aprendizaje (diagnóstico). Después, las preguntas que fallaste vuelven a salir al cabo de unas cuantas (práctica de recuperación espaciada), y el resto se dedica al resultado de aprendizaje con menos dominio en relación con su peso en la evaluación, alternando entre resultados (intercalado). Dentro de cada uno se elige la pregunta con la que tienes alrededor de un 70 % de probabilidad de acertar.":"Primeiro, uma pergunta de cada resultado de aprendizagem (diagnóstico). Depois, as perguntas em que errou voltam a sair algumas perguntas mais tarde (prática de recuperação espaçada), e o resto dedica-se ao resultado de aprendizagem com menos domínio em relação ao seu peso na avaliação, alternando entre resultados (intercalação). Dentro de cada um escolhe-se a pergunta em que tem cerca de 70 % de probabilidade de acertar.","¿Qué es el dominio?":"O que é o domínio?","Una estimación (modelo de Elo) de la probabilidad de que aciertes una pregunta de dificultad media de ese resultado de aprendizaje. Baja poco a poco si pasan días sin practicar. Es orientativa: no es una nota.":"Uma estimativa (modelo de Elo) da probabilidade de acertar uma pergunta de dificuldade média desse resultado de aprendizagem. Desce pouco a pouco se passarem dias sem praticar. É orientativa: não é uma nota.","Evidencia en la que se basa":"Evidência em que se baseia","Práctica de recuperación: Roediger y Karpicke (2006), Psychological Science, doi:10.1111/j.1467-9280.2006.01693.x. Espaciado: Cepeda et al. (2006), Psychological Bulletin, doi:10.1037/0033-2909.132.3.354. Intercalado: Rohrer y Taylor (2007), Instructional Science, doi:10.1007/s11251-007-9015-8.":"Prática de recuperação: Roediger e Karpicke (2006), Psychological Science, doi:10.1111/j.1467-9280.2006.01693.x. Espaçamento: Cepeda et al. (2006), Psychological Bulletin, doi:10.1037/0033-2909.132.3.354. Intercalação: Rohrer e Taylor (2007), Instructional Science, doi:10.1007/s11251-007-9015-8.","Privacidad":"Privacidade","Tus respuestas se guardan solo en este navegador. Si exportas tu progreso, el fichero lleva un seudónimo aleatorio y no incluye tu nombre ni texto libre. Solo sale algo hacia un proveedor de IA si pides una explicación ampliada.":"As suas respostas guardam-se apenas neste navegador. Se exportar o seu progresso, o ficheiro leva um pseudónimo aleatório e não inclui o seu nome nem texto livre. Só sai algo para um fornecedor de IA se pedir uma explicação alargada.","Las preguntas":"As perguntas","Las ha propuesto una IA a partir de la Guía Docente y las ha revisado el profesorado. Si ves un error, díselo: se corrige en una versión nueva.":"Foram propostas por uma IA a partir do guia da unidade curricular e revistas pelos docentes. Se vir um erro, diga-lhes: corrige-se numa versão nova.","Las preguntas de esta asignatura están en {0}.":"As perguntas desta unidade curricular estão em {0}.","Asignatura y preguntas ficticias, solo para la demostración.":"Unidade curricular e perguntas fictícias, apenas para demonstração.","{0} resultados de aprendizaje · {1} preguntas.":"{0} resultados de aprendizagem · {1} perguntas.","Llevas {0} respuestas guardadas en este navegador.":"Tem {0} respostas guardadas neste navegador.","Diagnóstico: primera pregunta de {0}.":"Diagnóstico: primeira pergunta de {0}.","Repaso: fallaste esta pregunta hace unas cuantas. Recuperarla de memoria afianza lo aprendido.":"Revisão: errou esta pergunta há algumas perguntas. Recuperá-la da memória consolida o que aprendeu.","{0} es donde tu dominio es más bajo ({1}) en relación con su peso en la evaluación ({2} %).":"{0} é onde o seu domínio é mais baixo ({1}) em relação ao seu peso na avaliação ({2} %).","Intercalado: alternar resultados de aprendizaje ayuda a distinguir cuándo se aplica cada cosa.":"Intercalação: alternar resultados de aprendizagem ajuda a distinguir quando se aplica cada coisa.","Dominas todo lo practicado: repasas {0} para no olvidarlo.":"Domina tudo o que praticou: revê {0} para não o esquecer.","No hay preguntas en este currículo.":"Não há perguntas neste currículo.","Por qué te toca esta":"Porque lhe calha esta","¡Correcto!":"Correto!","No es correcta. La respuesta es: {0}":"Não está correta. A resposta é: {0}","Explicación ampliada generada por IA: puede contener errores; la explicación de arriba es la del profesorado.":"Explicação alargada gerada por IA: pode conter erros; a explicação acima é a dos docentes.","Siguiente pregunta":"Pergunta seguinte","Explícamelo con IA":"Explique-me com IA","Comprobar":"Verificar","Elige una opción":"Escolha uma opção","Pidiendo la explicación…":"A pedir a explicação…","Se enviarán unos {0} caracteres a {1}. No incluyen datos tuyos: solo la pregunta y la opción elegida.":"Serão enviados cerca de {0} caracteres para {1}. Não incluem dados seus: apenas a pergunta e a opção escolhida.","Pregunta {0} de {1}":"Pergunta {0} de {1}","Diagnóstico completado.":"Diagnóstico concluído.","Tu práctica empezará por lo que más lo necesita.":"A sua prática começará pelo que mais precisa.","Ir a la práctica":"Ir para a prática","{0} respuestas":"{0} respostas","Resultado de aprendizaje":"Resultado de aprendizagem","Peso":"Peso","Dominio":"Domínio","Respuestas":"Respostas","Aciertos":"Acertos","Aún no has respondido ninguna pregunta.":"Ainda não respondeu a nenhuma pergunta.","Esta asignatura participa en un estudio. Entregar tu fichero es voluntario: lleva un seudónimo aleatorio ({0}), tus respuestas y sus fechas; no lleva tu nombre ni texto libre.":"Esta unidade curricular participa num estudo. Entregar o seu ficheiro é voluntário: leva um pseudónimo aleatório ({0}), as suas respostas e as respetivas datas; não leva o seu nome nem texto livre.","El fichero lleva un seudónimo aleatorio ({0}), tus respuestas y sus fechas; no lleva tu nombre. Entrégalo solo si tu profesorado te lo pide.":"O ficheiro leva um pseudónimo aleatório ({0}), as suas respostas e as respetivas datas; não leva o seu nome. Entregue-o apenas se os seus docentes o pedirem.","Marca el consentimiento para exportar":"Assinale o consentimento para exportar","¿Borrar todas tus respuestas de este navegador?":"Apagar todas as suas respostas deste navegador?","{0} preguntas en {1} resultados de aprendizaje.":"{0} perguntas em {1} resultados de aprendizagem.","Carga los ficheros para ver la analítica. Con menos de 10 respuestas por pregunta, los indicadores no son fiables.":"Carregue os ficheiros para ver a análise. Com menos de 10 respostas por pergunta, os indicadores não são fiáveis.","{0} ficheros cargados.":"{0} ficheiros carregados.","Pregunta":"Pergunta","Discriminación":"Discriminação","Propuestas":"Propostas","pregunta":"pergunta","aciertos":"acertos","discriminacion":"discriminacao","propuestas":"propostas","Ningún fichero tenía el formato esperado":"Nenhum ficheiro tinha o formato esperado","enunciado":"enunciado","opciones":"opcoes","correcta":"correta","explicacion":"explicacao","Casi todo el mundo acierta: quizá es demasiado fácil.":"Quase toda a gente acerta: talvez seja demasiado fácil.","Menos del 30 % acierta: revisa el enunciado o la clave.":"Menos de 30 % acerta: reveja o enunciado ou a chave.","Discrimina poco: la aciertan igual quienes van bien y quienes van mal.":"Discrimina pouco: acertam-na igualmente os que vão bem e os que vão mal.","Hay opciones que nadie elige: sustitúyelas por errores frecuentes.":"Há opções que ninguém escolhe: substitua-as por erros frequentes.","bloom.recordar":"recordar","bloom.comprender":"compreender","bloom.aplicar":"aplicar","bloom.analizar":"analisar","bloom.evaluar":"avaliar","bloom.crear":"criar","fa.idea":"A partir de las deficiencias matemáticas que presentan los estudiantes para avanzar en la asignatura de Química Básica 014"},"es":{"bloom.recordar":"recordar","bloom.comprender":"comprender","bloom.aplicar":"aplicar","bloom.analizar":"analizar","bloom.evaluar":"evaluar","bloom.crear":"crear"}};
+const CURR = {"formato":"forja-curriculo/1","ficticio":false,"idioma":"es","investigacion":false,"panel":true,"asignatura":{"codigo":"QUI - 014","nombre":"QUIMICA BASICA","titulacion":"","curso":"","ects":"","universidad":"Universidad Autónoma de Santo Domingo"},"ra":[{"id":"RA1","texto":"Utilizar con actitud crítica los conocimientos básicos de la química en el análisis y soluciones de problemas de la vida diaria","peso":null}],"items":[{"id":"RA1-1","ra":"RA1","bloom":"comprender","enunciado":"Al observar que un cubo de hielo se derrite y se convierte en agua líquida, ¿qué conclusión se ajusta a la distinción entre cambios físicos y químicos de la guía?","opciones":["Es un cambio químico porque cambia el estado de la materia.","Es un cambio físico porque cambia el estado, pero no la composición de la sustancia.","Es un cambio químico porque el agua líquida es una sustancia nueva.","No es una transformación de la materia, porque el agua sigue presente."],"correcta":1,"explicacion":"La guía considera físicos los cambios de estado porque modifican la forma de agregación, pero no la composición de la materia. Que cambie el aspecto o el estado no basta para concluir que se formó una sustancia nueva."},{"id":"RA1-2","ra":"RA1","bloom":"aplicar","enunciado":"Una persona mezcla sal con agua y obtiene una mezcla homogénea. Según la guía, ¿cómo se clasifica el resultado y qué afirmación sobre sus componentes es adecuada?","opciones":["Es un compuesto, porque la sal y el agua quedan distribuidas uniformemente.","Es una mezcla heterogénea, porque contiene más de una sustancia.","Es una solución, es decir, una mezcla homogénea de sustancias.","Es una sustancia pura, porque presenta una sola fase."],"correcta":2,"explicacion":"La guía llama soluciones a las mezclas homogéneas, como la sal disuelta en agua. Presentar una sola fase no convierte a una mezcla en sustancia pura ni demuestra que sus componentes hayan formado un compuesto."},{"id":"RA1-3","ra":"RA1","bloom":"analizar","enunciado":"Alguien afirma que, como una reacción química produce sustancias nuevas, la masa total necesariamente aumenta. ¿Cuál es la evaluación más fundamentada con los contenidos de la guía?","opciones":["La afirmación es correcta: formar productos nuevos añade masa al sistema.","La afirmación es incorrecta: la ley de Lavoisier se estudia como conservación de la masa en las reacciones químicas.","La afirmación es correcta solo si los reactivos son sustancias puras.","No puede evaluarse sin conocer el estado físico de todos los productos."],"correcta":1,"explicacion":"La guía incluye la ley de Lavoisier entre las leyes químicas y el equilibrio de ecuaciones. La formación de sustancias nuevas no implica que aparezca masa; al considerar la reacción, la masa se conserva."},{"id":"RA1-4","ra":"RA1","bloom":"evaluar","enunciado":"Una etiqueta afirma que un producto doméstico es «natural» y, por ello, completamente inocuo. ¿Qué respuesta refleja mejor una actitud crítica apoyada en los contenidos de la guía?","opciones":["Aceptar la afirmación, porque las sustancias naturales no pueden ser perjudiciales.","Rechazar cualquier producto doméstico, porque toda sustancia química es peligrosa.","Evaluar la afirmación con información sobre la composición y las propiedades de las sustancias, sin asumir que «natural» significa inocuo.","Concluir que el producto es inocuo si se disuelve en agua."],"correcta":2,"explicacion":"La guía plantea que la química estudia la composición y las propiedades de las sustancias, y que ese conocimiento permite identificarlas y valorar sus usos. La etiqueta «natural» por sí sola no aporta evidencia de inocuidad; tampoco basta con que una sustancia se disuelva en agua."}]};
+/* ══ Motor de práctica adaptativa: lógica pura, sin interfaz (se prueba en Node).
+   Todo se deriva de la lista de eventos: mismos eventos y misma fecha → mismo estado y misma ruta (determinista).
+   Modelo: Elo por resultado de aprendizaje (RA) con olvido por tiempo; dificultad inicial del ítem según su nivel de Bloom. ══ */
+const BLOOM = ['recordar', 'comprender', 'aplicar', 'analizar', 'evaluar', 'crear'];
+const BLOOM_B = {recordar: -1, comprender: -0.5, aplicar: 0, analizar: 0.5, evaluar: 1, crear: 1.2};
+const MOTOR = {K0: 0.6, KMIN: 0.15, OLVIDO_DIA: 0.04, OLVIDO_MAX: 1, OBJETIVO: 0.7, DOMINADO: 0.85, DIA: 864e5};
+const pElo = (th, b) => 1 / (1 + Math.exp(-(th - b)));
+const bItem = it => BLOOM_B[it.bloom] ?? 0;
+
+/* reconstruye el estado a partir de los eventos {t (ms), item, ok (bool), op (índice elegido)} */
+function replay(curr, ev) {
+  const items = new Map(curr.items.map(i => [i.id, i]));
+  const ra = {}; curr.ra.forEach(r => { ra[r.id] = {th: 0, n: 0, ok: 0, last: null}; });
+  const it = {}; curr.items.forEach(i => { it[i.id] = {n: 0, ok: 0, last: null, ultOk: null, pos: -1}; });
+  (ev || []).forEach((e, k) => {
+    const i = items.get(e.item); if (!i || !ra[i.ra]) return;
+    const r = ra[i.ra], s = it[i.id], K = Math.max(MOTOR.KMIN, MOTOR.K0 / (1 + 0.15 * r.n));
+    r.th += K * ((e.ok ? 1 : 0) - pElo(r.th, bItem(i))); r.n++; if (e.ok) r.ok++; r.last = e.t;
+    s.n++; if (e.ok) s.ok++; s.last = e.t; s.ultOk = !!e.ok; s.pos = k;
+  });
+  return {ra, it};
+}
+/* dominio efectivo de un RA en la fecha «ahora»: el Elo con el olvido aplicado (0-1) */
+function dominio(st, raId, ahora) {
+  const r = st.ra[raId]; if (!r || !r.n) return null;
+  const dias = r.last == null ? 0 : Math.max(0, (ahora - r.last) / MOTOR.DIA);
+  return pElo(r.th - Math.min(MOTOR.OLVIDO_MAX, MOTOR.OLVIDO_DIA * dias), 0);
+}
+/* elige la siguiente actividad y devuelve el motivo (códigos que la interfaz redacta en el idioma de la persona) */
+function siguiente(curr, ev, ahora) {
+  ev = ev || []; const st = replay(curr, ev), N = ev.length;
+  const porRA = id => curr.items.filter(i => i.ra === id);
+  const reciente = id => st.it[id].pos >= 0 && N - 1 - st.it[id].pos < 3;
+  /* 1. diagnóstico: un ítem (el más sencillo) de cada RA aún sin practicar */
+  for (const r of curr.ra) {
+    if (st.ra[r.id].n) continue;
+    const c = porRA(r.id).sort((a, b) => bItem(a) - bItem(b) || cmpId(a, b))[0];
+    if (c) return {item: c.id, ra: r.id, motivo: 'diagnostico'};
+  }
+  /* 2. práctica de recuperación espaciada: un error de hace al menos 2 actividades vuelve a salir */
+  const errores = curr.items.filter(i => st.it[i.id].n && st.it[i.id].ultOk === false && st.it[i.id].n < 3 && N - 1 - st.it[i.id].pos >= 2).sort((a, b) => st.it[a.id].pos - st.it[b.id].pos);
+  if (errores.length) return {item: errores[0].id, ra: errores[0].ra, motivo: 'repaso_error'};
+  /* 3. el RA con más necesidad: poco dominio × peso en la evaluación; intercalado si los dos últimos fueron del mismo RA */
+  const prio = curr.ra.filter(r => porRA(r.id).length).map(r => {
+    const d = dominio(st, r.id, ahora) ?? 0.5, peso = Number(r.peso) || 0;
+    return {id: r.id, d, p: (1 - d) * (0.5 + peso / 100)};
+  }).sort((a, b) => b.p - a.p || cmpStr(a.id, b.id));
+  if (!prio.length) return null;
+  const ult = ev.slice(-2).map(e => (curr.items.find(i => i.id === e.item) || {}).ra);
+  let elegido = prio[0], motivo = prio[0].d >= MOTOR.DOMINADO ? 'mantener' : 'ra_debil';
+  if (prio.length > 1 && ult.length === 2 && ult[0] === ult[1] && ult[0] === prio[0].id) { elegido = prio[1]; motivo = 'intercalado'; }
+  /* dentro del RA: el ítem con probabilidad de acierto más cercana al objetivo (≈70 %), evitando los 3 últimos */
+  const th = st.ra[elegido.id].th;
+  let cands = porRA(elegido.id).filter(i => !reciente(i.id)); if (!cands.length) cands = porRA(elegido.id);
+  cands.sort((a, b) => Math.abs(pElo(th, bItem(a)) - MOTOR.OBJETIVO) - Math.abs(pElo(th, bItem(b)) - MOTOR.OBJETIVO) || st.it[a.id].n - st.it[b.id].n || cmpId(a, b));
+  return {item: cands[0].id, ra: elegido.id, motivo, dominio: elegido.d};
+}
+function cmpStr(a, b) { return a < b ? -1 : a > b ? 1 : 0; }
+function cmpId(a, b) { return cmpStr(a.id, b.id); }
+
+/* comprobación del currículo generado por la IA: el código decide qué se acepta (devuelve una lista de problemas, [] = válido) */
+function validaCurriculo(curr) {
+  const p = [], ids = new Set(), raIds = new Set();
+  if (!curr || !Array.isArray(curr.ra) || !curr.ra.length) return ['sin_ra'];
+  curr.ra.forEach(r => { if (!r.id || raIds.has(r.id)) p.push('ra_id:' + (r.id || '?')); raIds.add(r.id); if (!String(r.texto || '').trim()) p.push('ra_texto:' + r.id); });
+  const suma = curr.ra.reduce((s, r) => s + (Number(r.peso) || 0), 0); if (suma > 100.5) p.push('pesos:' + suma);
+  (curr.items || []).forEach(i => {
+    if (!i.id || ids.has(i.id)) p.push('item_id:' + (i.id || '?')); ids.add(i.id);
+    if (!raIds.has(i.ra)) p.push('item_ra:' + i.id);
+    if (!BLOOM.includes(i.bloom)) p.push('item_bloom:' + i.id);
+    const op = (i.opciones || []).map(o => String(o).trim().toLowerCase());
+    if (op.length < 2 || op.length > 5) p.push('item_opciones:' + i.id);
+    if (new Set(op).size !== op.length || op.some(o => !o)) p.push('item_repetidas:' + i.id);
+    if (!Number.isInteger(i.correcta) || i.correcta < 0 || i.correcta >= op.length) p.push('item_correcta:' + i.id);
+    if (!String(i.enunciado || '').trim()) p.push('item_enunciado:' + i.id);
+  });
+  curr.ra.forEach(r => { if (!(curr.items || []).some(i => i.ra === r.id)) p.push('ra_sin_items:' + r.id); });
+  return p;
+}
+
+/* analítica de ítems a partir de varios ficheros exportados por el alumnado (cada uno: {seudonimo, ev:[…]}) */
+function analitica(curr, exportes) {
+  const al = exportes.map(x => {
+    const ult = {}; (x.ev || []).forEach(e => { ult[e.item] = ult[e.item] || e; });   // primer intento de cada ítem
+    const tot = Object.values(ult).filter(e => e.ok).length / Math.max(1, Object.keys(ult).length);
+    return {ult, tot};
+  });
+  return curr.items.map(i => {
+    const r = al.filter(a => a.ult[i.id]); const n = r.length;
+    const x = r.map(a => a.ult[i.id].ok ? 1 : 0), y = r.map(a => a.tot);
+    const p = n ? x.reduce((s, v) => s + v, 0) / n : null;
+    let disc = null;
+    if (n >= 5 && p > 0 && p < 1) {
+      const my = y.reduce((s, v) => s + v, 0) / n, sy = Math.sqrt(y.reduce((s, v) => s + (v - my) ** 2, 0) / n);
+      const m1 = y.filter((v, k) => x[k]).reduce((s, v) => s + v, 0) / x.filter(Boolean).length;
+      const m0 = y.filter((v, k) => !x[k]).reduce((s, v) => s + v, 0) / x.filter(v => !v).length;
+      disc = sy > 0 ? (m1 - m0) / sy * Math.sqrt(p * (1 - p)) : null;
+    }
+    const elegidas = (i.opciones || []).map((_, k) => r.filter(a => a.ult[i.id].op === k).length);
+    const muertos = n >= 10 ? elegidas.map((c, k) => k !== i.correcta && c === 0 ? k : -1).filter(k => k >= 0) : [];
+    const propuestas = [];
+    if (n >= 10 && p > 0.95) propuestas.push('facil');
+    if (n >= 10 && p < 0.3) propuestas.push('dificil');
+    if (disc != null && disc < 0.15) propuestas.push('discrimina_poco');
+    if (muertos.length) propuestas.push('distractor_muerto');
+    return {id: i.id, ra: i.ra, n, p, disc, elegidas, muertos, propuestas};
+  });
+}
+
+/* exportaciones del banco de ítems: Moodle XML y GIFT */
+const xmlEsc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+function moodleXML(curr) {
+  const q = curr.items.map(i => `  <question type="multichoice">
+    <name><text>${xmlEsc(i.id + ' · ' + i.ra)}</text></name>
+    <questiontext format="plain_text"><text>${xmlEsc(i.enunciado)}</text></questiontext>
+    <generalfeedback format="plain_text"><text>${xmlEsc(i.explicacion || '')}</text></generalfeedback>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+${i.opciones.map((o, k) => `    <answer fraction="${k === i.correcta ? 100 : 0}" format="plain_text"><text>${xmlEsc(o)}</text></answer>`).join('\n')}
+    <tags><tag><text>${xmlEsc(i.ra)}</text></tag><tag><text>${xmlEsc(i.bloom)}</text></tag></tags>
+  </question>`).join('\n');
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<quiz>\n  <question type="category"><category><text>$course$/${xmlEsc((curr.asignatura && curr.asignatura.nombre) || 'Asignatura')}</text></category></question>\n${q}\n</quiz>\n`;
+}
+const giftEsc = s => String(s).replace(/([~=#{}:\\])/g, '\\$1');
+function gift(curr) {
+  return curr.items.map(i => `// ${i.ra} · ${i.bloom}\n::${giftEsc(i.id)}::${giftEsc(i.enunciado)} {\n${i.opciones.map((o, k) => (k === i.correcta ? '=' : '~') + giftEsc(o)).join('\n')}\n####${giftEsc(i.explicacion || '')}\n}`).join('\n\n') + '\n';
+}
+if (typeof module !== 'undefined') module.exports = {BLOOM, BLOOM_B, MOTOR, pElo, replay, dominio, siguiente, validaCurriculo, analitica, moodleXML, gift};
+
+/* ══ PracticaIA: práctica adaptativa por resultados de aprendizaje (plantilla del modo asignatura de ForjaIA).
+   El currículo (CURR) son datos; el motor (motor.js) es lógica pura y determinista; aquí solo está la interfaz. ══ */
+const STEPS = ['Inicio', 'Diagnóstico', 'Práctica', 'Progreso'];
+const HUBS = ['Profesorado'];
+const NAV = [['Empezar a practicar', 'Funciona sin clave y sin conexión.'], ['Siguiente: práctica', 'Responde una pregunta de cada resultado de aprendizaje.'], ['Siguiente: progreso', 'La ruta se recalcula tras cada respuesta.'], ['Volver al inicio', 'Exporta tu progreso si tu profesorado te lo pide.']];
+const RENDER = {0: pintaInicio, 1: pintaDiag, 2: pintaPrac, 3: pintaProg, 4: pintaProf};
+const GLOS = [
+  ['¿Cómo se elige la siguiente pregunta?', 'Primero, una pregunta de cada resultado de aprendizaje (diagnóstico). Después, las preguntas que fallaste vuelven a salir al cabo de unas cuantas (práctica de recuperación espaciada), y el resto se dedica al resultado de aprendizaje con menos dominio en relación con su peso en la evaluación, alternando entre resultados (intercalado). Dentro de cada uno se elige la pregunta con la que tienes alrededor de un 70 % de probabilidad de acertar.'],
+  ['¿Qué es el dominio?', 'Una estimación (modelo de Elo) de la probabilidad de que aciertes una pregunta de dificultad media de ese resultado de aprendizaje. Baja poco a poco si pasan días sin practicar. Es orientativa: no es una nota.'],
+  ['Evidencia en la que se basa', 'Práctica de recuperación: Roediger y Karpicke (2006), Psychological Science, doi:10.1111/j.1467-9280.2006.01693.x. Espaciado: Cepeda et al. (2006), Psychological Bulletin, doi:10.1037/0033-2909.132.3.354. Intercalado: Rohrer y Taylor (2007), Instructional Science, doi:10.1007/s11251-007-9015-8.'],
+  ['Privacidad', 'Tus respuestas se guardan solo en este navegador. Si exportas tu progreso, el fichero lleva un seudónimo aleatorio y no incluye tu nombre ni texto libre. Solo sale algo hacia un proveedor de IA si pides una explicación ampliada.'],
+  ['Las preguntas', 'Las ha propuesto una IA a partir de la Guía Docente y las ha revisado el profesorado. Si ves un error, díselo: se corrige en una versión nueva.']
+];
+const LANG_NOMBRE = {es: 'español', ca: 'català', eu: 'euskara', gl: 'galego', en: 'English', pt: 'português'};
+const KEYP = () => 'curr_' + ((CURR.asignatura && CURR.asignatura.codigo) || 'x');
+const seudo = () => 'E-' + Array.from(crypto.getRandomValues(new Uint8Array(3))).map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+let S = {ev: [], seud: '', resp: null, sel: null, ia: {}};
+let ENVIO_OK = false;
+const itemDe = id => CURR.items.find(i => i.id === id);
+const raDe = id => CURR.ra.find(r => r.id === id) || {id, texto: ''};
+const pct = x => x == null ? '—' : Math.round(x * 100) + ' %';
+
+function avisoIdioma() { return CURR.idioma && CURR.idioma !== LANG ? `<p class="help pr-lang">${esc(t('Las preguntas de esta asignatura están en {0}.', LANG_NOMBRE[CURR.idioma] || CURR.idioma))}</p>` : ''; }
+
+/* ── 0 · inicio ── */
+function pintaInicio() {
+  const a = CURR.asignatura || {};
+  $('asigInfo').innerHTML = `<h3>${esc(a.nombre || '')}${a.codigo ? ` <span class="fa-chip">${esc(a.codigo)}</span>` : ''}</h3>
+    <p class="help">${esc([a.titulacion, a.curso, a.ects ? a.ects + ' ECTS' : '', a.universidad].filter(Boolean).join(' · '))}</p>
+    ${CURR.ficticio ? `<div class="aviso">${esc(t('Asignatura y preguntas ficticias, solo para la demostración.'))}</div>` : ''}
+    <p>${esc(t('{0} resultados de aprendizaje · {1} preguntas.', CURR.ra.length, CURR.items.length))}${S.ev.length ? ' ' + esc(t('Llevas {0} respuestas guardadas en este navegador.', S.ev.length)) : ''}</p>${avisoIdioma()}`;
+}
+$('btnStart').onclick = () => go(siguiente(CURR, S.ev, Date.now())?.motivo === 'diagnostico' ? 1 : 2);
+$('btnProf').onclick = () => go(4);
+
+/* ── pregunta (compartida por el diagnóstico y la práctica) ── */
+function motivoTxt(s) {
+  if (!s) return '';
+  const r = raDe(s.ra), peso = r.peso != null ? r.peso : '—';
+  return {
+    diagnostico: t('Diagnóstico: primera pregunta de {0}.', r.id),
+    repaso_error: t('Repaso: fallaste esta pregunta hace unas cuantas. Recuperarla de memoria afianza lo aprendido.'),
+    ra_debil: t('{0} es donde tu dominio es más bajo ({1}) en relación con su peso en la evaluación ({2} %).', r.id, pct(s.dominio), peso),
+    intercalado: t('Intercalado: alternar resultados de aprendizaje ayuda a distinguir cuándo se aplica cada cosa.'),
+    mantener: t('Dominas todo lo practicado: repasas {0} para no olvidarlo.', r.id)
+  }[s.motivo] || '';
+}
+function actual() {
+  if (S.sel && itemDe(S.sel.item) && !S.resp) return S.sel;
+  if (S.sel && S.resp) return S.sel;
+  S.sel = siguiente(CURR, S.ev, Date.now()); return S.sel;
+}
+function pintaPregunta(box, modo) {
+  const s = actual(); if (!s) { $(box).innerHTML = `<p class="empty">${esc(t('No hay preguntas en este currículo.'))}</p>`; return; }
+  const it = itemDe(s.item), r = raDe(it.ra), res = S.resp;
+  $(box).innerHTML = `${avisoIdioma()}<p class="pr-porque"><svg class="i"><use href="#i-bulb"/></svg><b>${esc(t('Por qué te toca esta'))}:</b> ${esc(motivoTxt(s))}</p>
+    <p class="pr-ra"><span class="fa-chip">${esc(r.id)}</span> ${esc(r.texto)} <span class="fa-chip">${esc(t('bloom.' + it.bloom))}</span></p>
+    <fieldset class="pr-q" ${res ? 'disabled' : ''}><legend>${esc(it.enunciado)}</legend>
+    ${it.opciones.map((o, k) => `<label class="pr-op${res ? (k === it.correcta ? ' pr-bien' : k === res.op ? ' pr-mal' : '') : ''}"><input type="radio" name="op_${box}" value="${k}" ${res && res.op === k ? 'checked' : ''}><span>${esc(o)}</span></label>`).join('')}</fieldset>
+    <div class="pr-fb" aria-live="polite">${res ? `<div class="${res.ok ? 'okbox' : 'aviso'}"><b>${esc(res.ok ? t('¡Correcto!') : t('No es correcta. La respuesta es: {0}', it.opciones[it.correcta]))}</b><p>${esc(it.explicacion || '')}</p></div>
+      ${S.ia[it.id] ? `<div class="pr-iaexp"><p class="help">${esc(t('Explicación ampliada generada por IA: puede contener errores; la explicación de arriba es la del profesorado.'))}</p>${md(S.ia[it.id])}</div>` : ''}` : ''}</div>
+    <div class="actions">${res ? `<button class="btn btn-primary" data-sig="${modo}" type="button">${esc(t('Siguiente pregunta'))}</button>${S.ia[it.id] ? '' : `<button class="btn btn-ghost" data-ia="${esc(it.id)}" type="button"><svg class="i"><use href="#i-sparkles"/></svg>${esc(t('Explícamelo con IA'))}</button>`}`
+      : `<button class="btn btn-primary" data-comp="${box}" type="button"><svg class="i"><use href="#i-check"/></svg>${esc(t('Comprobar'))}</button>`}</div><p class="help" id="iaEst_${box}" role="status"></p>`;
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.comp) {
+    const box = b.dataset.comp, v = document.querySelector(`input[name="op_${box}"]:checked`); if (!v) return toast(t('Elige una opción'));
+    const it = itemDe(S.sel.item), op = +v.value, ok = op === it.correcta;
+    S.ev.push({t: Date.now(), item: it.id, ok, op}); S.resp = {op, ok}; await guardaYa(); RENDER[step]();
+    const f = $(box).querySelector('.pr-fb'); if (f) f.focus?.();
+  }
+  if (b.dataset.sig) { S.resp = null; S.sel = null; guarda(); const s = actual(); if (step === 1 && s && s.motivo !== 'diagnostico') { pintaDiagFin(); return; } RENDER[step](); $(step === 1 ? 'diagBox' : 'pracBox').querySelector('input')?.focus(); }
+  if (b.dataset.ia) explicaIA(b.dataset.ia, step === 1 ? 'diagBox' : 'pracBox');
+});
+async function explicaIA(id, box) {
+  if (!pideClave()) return;
+  const it = itemDe(id), res = S.resp || {};
+  const prompt = `Una persona que estudia ${CURR.asignatura?.nombre || ''} ha respondido una pregunta de opción múltiple. Explícale, en 4-6 frases claras y sin rodeos, por qué la respuesta correcta lo es y, si se equivocó, qué confusión suele llevar a la opción que eligió. No añadas preguntas nuevas ni datos que no sean necesarios.
+${INSTR_IDIOMA()}
+
+PREGUNTA: ${it.enunciado}
+OPCIONES: ${it.opciones.map((o, k) => String.fromCharCode(65 + k) + ') ' + o).join(' | ')}
+RESPUESTA CORRECTA: ${String.fromCharCode(65 + it.correcta)}
+OPCIÓN ELEGIDA: ${res.op != null ? String.fromCharCode(65 + res.op) : '—'}
+EXPLICACIÓN DEL PROFESORADO: ${it.explicacion || ''}`;
+  if (!(await pideEnvio(prompt, 0))) return;
+  $('iaEst_' + box).innerHTML = '<span class="spin"></span> ' + esc(t('Pidiendo la explicación…'));
+  try { S.ia[id] = await llm([{role: 'user', content: prompt}], {max: 900}); await guardaYa(); RENDER[step](); }
+  catch (er) { $('iaEst_' + box).textContent = er.message; }
+}
+/* aviso previo al envío (una vez por sesión) */
+let envioRes = null;
+function pideEnvio(tx, masks) {
+  if (ENVIO_OK) return Promise.resolve(true);
+  $('envioInfo').innerHTML = `<p class="sub" style="margin-top:0">${esc(t('Se enviarán unos {0} caracteres a {1}. No incluyen datos tuyos: solo la pregunta y la opción elegida.', nf(tx.length), PROV[getProv()].n))}</p><p class="help">${esc(t('Muestra del envío:'))}</p>`;
+  $('envioTxt').textContent = tx.slice(0, 3000); $('envioOk').checked = false; $('envioSi').disabled = true; $('mEnvio').classList.add('on');
+  return new Promise(r => { envioRes = r; });
+}
+function cierraEnvio(v) { $('mEnvio').classList.remove('on'); if (envioRes) { const r = envioRes; envioRes = null; if (v) ENVIO_OK = true; r(v); } }
+_cierres.mEnvio = () => cierraEnvio(false);
+$('envioOk').onchange = () => { $('envioSi').disabled = !$('envioOk').checked; };
+$('envioSi').onclick = () => cierraEnvio(true); $('envioNo').onclick = () => cierraEnvio(false);
+
+/* ── 1 · diagnóstico ── */
+function pintaDiag() {
+  const s = actual();
+  if (!s || s.motivo !== 'diagnostico') { if (!S.resp) return pintaDiagFin(); }
+  const hechos = CURR.ra.filter(r => S.ev.some(e => (itemDe(e.item) || {}).ra === r.id)).length;
+  pintaPregunta('diagBox', 'diag');
+  $('diagBox').insertAdjacentHTML('afterbegin', `<p class="sh-step">${esc(t('Pregunta {0} de {1}', Math.min(hechos + (S.resp ? 0 : 1), CURR.ra.length), CURR.ra.length))}</p>`);
+}
+function pintaDiagFin() {
+  const st = replay(CURR, S.ev), ahora = Date.now();
+  $('diagBox').innerHTML = `<div class="okbox"><b>${esc(t('Diagnóstico completado.'))}</b> ${esc(t('Tu práctica empezará por lo que más lo necesita.'))}</div>
+    <ul class="fa-ul">${CURR.ra.map(r => `<li><b>${esc(r.id)}</b> · ${esc(pct(dominio(st, r.id, ahora)))}</li>`).join('')}</ul>
+    <div class="actions"><button class="btn btn-primary" type="button" id="btnAPrac">${esc(t('Ir a la práctica'))}</button></div>`;
+  $('btnAPrac').onclick = () => go(2);
+}
+/* ── 2 · práctica ── */
+function pintaPrac() { pintaPregunta('pracBox', 'prac'); $('pracBox').insertAdjacentHTML('afterbegin', `<p class="sh-step">${esc(t('{0} respuestas', S.ev.length))}</p>`); }
+/* ── 3 · progreso ── */
+function pintaProg() {
+  const st = replay(CURR, S.ev), ahora = Date.now();
+  $('progBox').innerHTML = S.ev.length ? `<div class="table-wrap"><table><thead><tr><th>${esc(t('Resultado de aprendizaje'))}</th><th>${esc(t('Peso'))}</th><th>${esc(t('Dominio'))}</th><th>${esc(t('Respuestas'))}</th><th>${esc(t('Aciertos'))}</th></tr></thead><tbody>
+    ${CURR.ra.map(r => { const d = dominio(st, r.id, ahora), x = st.ra[r.id]; return `<tr><td><b>${esc(r.id)}</b> ${esc(r.texto)}</td><td>${r.peso != null ? esc(r.peso + ' %') : '—'}</td><td><div class="pr-bar" role="img" aria-label="${esc(pct(d))}"><span style="width:${d == null ? 0 : Math.round(d * 100)}%"></span></div>${esc(pct(d))}</td><td>${x.n}</td><td>${x.ok}</td></tr>`; }).join('')}</tbody></table></div>`
+    : `<p class="empty">${esc(t('Aún no has respondido ninguna pregunta.'))}</p>`;
+  $('expHelp').textContent = CURR.investigacion ? t('Esta asignatura participa en un estudio. Entregar tu fichero es voluntario: lleva un seudónimo aleatorio ({0}), tus respuestas y sus fechas; no lleva tu nombre ni texto libre.', S.seud) : t('El fichero lleva un seudónimo aleatorio ({0}), tus respuestas y sus fechas; no lleva tu nombre. Entrégalo solo si tu profesorado te lo pide.', S.seud);
+  $('consBox').hidden = !CURR.investigacion;
+}
+$('btnExp').onclick = () => {
+  if (CURR.investigacion && !$('consOk').checked) return toast(t('Marca el consentimiento para exportar'));
+  const out = {formato: 'forja-practica/1', app: APP_NAME, asignatura: CURR.asignatura?.codigo || '', seudonimo: S.seud, exportado: new Date().toISOString(),
+    diccionario: {t: 'fecha y hora de la respuesta (ms desde 1970, UTC)', item: 'identificador de la pregunta', ok: 'acierto (true/false)', op: 'índice de la opción elegida (0 = primera)'},
+    ev: S.ev.map(e => ({t: e.t, item: e.item, ok: e.ok, op: e.op}))};
+  if (CURR.investigacion) out.xapi = S.ev.map(e => ({actor: {name: S.seud}, verb: {id: 'http://adlnet.gov/expapi/verbs/answered'}, object: {id: 'item:' + e.item}, result: {success: e.ok}, timestamp: new Date(e.t).toISOString()}));
+  dl(`progreso_${S.seud}.json`, JSON.stringify(out, null, 1), 'application/json');
+};
+$('btnReset').onclick = () => { if (!confirm(t('¿Borrar todas tus respuestas de este navegador?'))) return; S.ev = []; S.resp = null; S.sel = null; S.ia = {}; guardaYa(); go(0); };
+/* ── 4 · profesorado ── */
+let ANA = null;
+const PROP = {facil: 'Casi todo el mundo acierta: quizá es demasiado fácil.', dificil: 'Menos del 30 % acierta: revisa el enunciado o la clave.', discrimina_poco: 'Discrimina poco: la aciertan igual quienes van bien y quienes van mal.', distractor_muerto: 'Hay opciones que nadie elige: sustitúyelas por errores frecuentes.'};
+function pintaProf() {
+  $('bancoInfo').textContent = t('{0} preguntas en {1} resultados de aprendizaje.', CURR.items.length, CURR.ra.length);
+  if (!ANA) { $('anaBox').innerHTML = `<p class="empty">${esc(t('Carga los ficheros para ver la analítica. Con menos de 10 respuestas por pregunta, los indicadores no son fiables.'))}</p>`; return; }
+  $('anaBox').innerHTML = `<p class="help">${esc(t('{0} ficheros cargados.', ANA.n))}</p><div class="table-wrap"><table><thead><tr><th>${esc(t('Pregunta'))}</th><th>RA</th><th>n</th><th>${esc(t('Aciertos'))}</th><th>${esc(t('Discriminación'))}</th><th>${esc(t('Propuestas'))}</th></tr></thead><tbody>
+    ${ANA.filas.map(f => `<tr><td>${esc(f.id)}</td><td>${esc(f.ra)}</td><td>${f.n}</td><td>${esc(pct(f.p))}</td><td>${f.disc == null ? '—' : nf(Math.round(f.disc * 100) / 100)}</td><td>${f.propuestas.map(p => esc(t(PROP[p]))).join('<br>') || '—'}</td></tr>`).join('')}</tbody></table></div>
+    <div class="actions"><button class="btn btn-ghost" id="btnAnaCsv" type="button">CSV</button></div>`;
+  $('btnAnaCsv').onclick = () => dl('analitica_items.csv', csvDe([t('pregunta'), 'RA', 'n', t('aciertos'), t('discriminacion'), t('propuestas')], ANA.filas.map(f => [f.id, f.ra, f.n, f.p == null ? '' : f.p.toFixed(3), f.disc == null ? '' : f.disc.toFixed(3), f.propuestas.map(p => t(PROP[p])).join(' | ')])), 'text/csv;charset=utf-8');
+}
+$('impFiles').onchange = async e => {
+  const ok = [];
+  for (const f of e.target.files) { try { const j = JSON.parse(await f.text()); if (j.formato === 'forja-practica/1' && Array.isArray(j.ev)) ok.push(j); } catch {} }
+  if (!ok.length) return toast(t('Ningún fichero tenía el formato esperado'));
+  ANA = {n: ok.length, filas: analitica(CURR, ok)}; pintaProf();
+};
+const nombreBase = () => slug((CURR.asignatura && (CURR.asignatura.codigo + ' ' + CURR.asignatura.nombre)) || 'banco');
+$('btnXml').onclick = () => dl(nombreBase() + '_moodle.xml', moodleXML(CURR), 'application/xml');
+$('btnGift').onclick = () => dl(nombreBase() + '.gift.txt', gift(CURR), 'text/plain;charset=utf-8');
+$('btnBancoCsv').onclick = () => dl(nombreBase() + '_banco.csv', csvDe(['id', 'RA', 'bloom', t('enunciado'), t('opciones'), t('correcta'), t('explicacion')], CURR.items.map(i => [i.id, i.ra, i.bloom, i.enunciado, i.opciones.join(' | '), i.opciones[i.correcta], i.explicacion || ''])), 'text/csv;charset=utf-8');
+
+/* ── arranque ── */
+(async () => { const p = await cargaEstado(); if (p) S = {...S, ...p}; if (!S.seud) S.seud = seudo(); S.ev = (S.ev || []).filter(e => itemDe(e.item)); if (CURR.panel === false && $('btnProf')) $('btnProf').remove(); iniciaUI(); go(0); })();
+
+</script>
+</body></html>

@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Si usas este software, cítalo con estos metadatos."
+title: "ChemMathIA"
+type: software
+authors:
+  - family-names: "Almonte Figuereo"
+    given-names: "Nina Querubys"
+    affiliation: "Universidad Autónoma de Santo Domingo"
+    orcid: "https://orcid.org/0000-0003-3620-4243"
+version: "1.0.0"
+date-released: "2026-12-21"
+url: "https://ninaalmonte.github.io/chemmathia/"
+repository-code: "https://github.com/ninaalmonte/chemmathia"
+license: MIT
