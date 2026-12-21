@@ -1,0 +1,20 @@
+{
+  "title": "ChemMathIA: Práctica adaptativa de QUIMICA BASICA",
+  "upload_type": "software",
+  "description": "Práctica adaptativa de QUIMICA BASICA. Un diagnóstico inicial y una ruta de práctica que se adapta a ti, resultado de aprendizaje a resultado de aprendizaje. Siempre ves por qué te toca cada pregunta. Funciona sin clave y sin conexión.",
+  "license": "MIT",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Almonte Figuereo, Nina Querubys",
+      "affiliation": "Universidad Autónoma de Santo Domingo",
+      "orcid": "0000-0003-3620-4243"
+    }
+  ],
+  "keywords": [
+    "ForjaIA",
+    "docencia universitaria",
+    "inteligencia artificial",
+    "aplicación web"
+  ]
+}
